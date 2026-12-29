@@ -1,6 +1,6 @@
 // Isi website. File ini ditulis oleh CMS di /admin.
 const CONTENT = {
-  "versi": "2026-12-29T07:35:49.642Z",
+  "versi": "2026-12-29T07:56:50.924Z",
   "about": {
     "nama": "Vinson Andriano",
     "lokasi": "",
@@ -218,10 +218,10 @@ const CONTENT = {
       },
       {
         "judul": "Kakak Tau",
-        "keterangan": "Learning app, team of 3, 2022",
-        "ringkasan": "A learning app that uses AI to adapt to each student. Finalist at the UNITY #10 national IT competition.",
-        "peran": "UI/UX designer, team of 3",
-        "waktu": "2022, two months",
+        "keterangan": "Learning App, Team of 3, 2022",
+        "ringkasan": "Kakak Tau, an educational mobile application equipped with Artificial Intelligence, designed to create adaptive and personalized learning experiences for students. Finalist at the UNITY #10 national IT competition.",
+        "peran": "UI/UX Designer, Team of 3",
+        "waktu": "2022, Two Months",
         "tautan": {
           "teks": "View on Behance",
           "url": "https://www.behance.net/gallery/186425675/Kakak-Tau-App-Design-UIUX-Case-Study"
@@ -236,31 +236,50 @@ const CONTENT = {
             "people took the usability test"
           ]
         ],
-        "sampul": [
-          "kakak-cover.jpg"
-        ],
+        "sampul": [],
         "galeri": [
           {
-            "gambar": "kakak-cover.jpg",
-            "teks": "Case study cover",
+            "gambar": "image-356-my8et21n0.jpg",
+            "teks": "",
             "lebar": "penuh"
           },
           {
-            "gambar": "kakak-screens.jpg",
-            "teks": "Learning, activity, favorite and profile screens",
+            "gambar": "image-361-my8et2nh5.jpg",
+            "teks": "Design system: colors, icons, components and mascot",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "image-360-my8et2iq4.jpg",
+            "teks": "What students struggled with",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "image-359-my8et2eu3.jpg",
+            "teks": "From wireframe to final screen",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "image-358-my8et2ap2.jpg",
+            "teks": "Career suggestions based on each student's courses",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "image-357-my8et25g1.jpg",
+            "teks": "Usability test: 91% of tasks completed smoothly",
             "lebar": "penuh"
           }
-        ]
+        ],
+        "tampilan": ""
       },
       {
         "judul": "Goldee",
-        "keterangan": "Brand identity, 2026",
+        "keterangan": "Brand Identity, 2026",
         "ringkasan": "Goldee is a small 3D-printing brand that makes useful things for pets and people. The brand can eventually expand into home décor, keychains, desk accessories, gifts, and other customized objects.",
         "peran": "Designer",
         "waktu": "2026",
         "tautan": {
-          "teks": "View on Behance",
-          "url": "https://www.behance.net/gallery/257033027/Goldee-Brand-Identity-Visual-System"
+          "teks": "View on Instagram",
+          "url": "https://www.instagram.com/goldee.pet/"
         },
         "sampul": [
           "desktop-1-my8dsgtj0.jpg"
