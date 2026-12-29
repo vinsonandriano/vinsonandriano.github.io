@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CMS portfolio</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../favicon.svg">
+<style>
+@font-face{font-family:'Jakarta';src:url(../font-sans.woff2) format('woff2');font-weight:200 800;font-display:swap}
+:root{color-scheme:light;--bg:#FFFFFF;--tint:#F2F2F2;--ink:#111112;--soft:#5C5D60;--line:#CBCBCE;--edge:#E3E3E4;--bad:#B3261E;--ok:#1E6B3A}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Jakarta',Arial,sans-serif}
+h1,h2,h3,p,ul,ol,dl,fieldset{margin:0;padding:0;border:0}h1,h2,h3{font-weight:600;line-height:1.2}a{color:inherit}
+button,input,textarea,select{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:0;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:99px;background:var(--bg);font-weight:600;text-decoration:none;cursor:pointer;white-space:pre;transition:background-color .2s,border-color .2s}
+.btn:hover{background:var(--tint)}.btn.solid{background:var(--ink);border-color:var(--ink);color:var(--bg)}.btn.solid:hover{background:var(--soft);border-color:var(--soft)}
+.btn[disabled]{opacity:.45;cursor:default}.btn.plain{border-color:transparent;background:none;padding-inline:10px}.btn.plain:hover{background:var(--tint)}.btn.bad{color:var(--bad)}
+.btn.sq{width:44px;padding:0}.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+label,.lab{display:block;font-weight:600;margin-bottom:6px}.hint{color:var(--soft);font-size:14px;margin-top:6px}
+input:not([type=checkbox]):not([type=file]),textarea,select{width:100%;min-height:48px;padding:11px 14px;border:1px solid var(--line);border-radius:14px;background:#fff}
+textarea{resize:vertical;line-height:1.5;field-sizing:content;min-height:96px}input:focus,textarea:focus,select:focus{outline:2px solid var(--ink);outline-offset:0;border-color:var(--ink)}
+input[type=file]{position:absolute;width:1px;height:1px;opacity:0}input[type=file]:focus-visible+span{outline:2px solid var(--ink);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#login{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#login>div{padding:clamp(32px,6vw,88px) max(20px,6vw)}#login form{display:grid;gap:20px;max-width:460px}
+#login h1{font-size:clamp(34px,4vw,48px);letter-spacing:-.02em}#login .side{background:var(--tint)}#login .side h2{font-size:24px;margin-bottom:20px}
+#login ol{padding-left:1.3em;display:grid;gap:12px;max-width:520px}#login .acts{display:flex;flex-wrap:wrap;gap:12px}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:400;margin:0}.check input{width:20px;height:20px;accent-color:var(--ink)}
+.err{color:var(--bad);font-weight:600}
+@media(max-width:820px){#login{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main id="login" hidden>
+<div><form id="loginform">
+<h1>Kelola website portfolio</h1>
+<p>Masuk untuk mengubah isi About, Career, Projects, dan Contact.</p>
+<div><label for="owner">Username GitHub</label><input id="owner" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
+<div><label for="repo">Nama repository</label><input id="repo" autocapitalize="none" spellcheck="false" required></div>
+<div><label for="token">Kunci akses (token)</label><input id="token" type="password" autocomplete="current-password" required></div>
+<label class="check"><input type="checkbox" id="keep">Ingat saya di perangkat ini</label>
+<p class="err" id="loginerr" role="alert" hidden></p>
+<div class="acts"><button class="btn solid" id="loginbtn">Masuk</button><button type="button" class="btn" id="trybtn">Coba tanpa masuk</button></div>
+</form></div>
+<div class="side"><h2>Cara membuat kunci akses</h2>
+<ol>
+<li>Buka <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">halaman token di GitHub</a>.</li>
+<li>Isi <b>Token name</b>, misalnya “CMS portfolio”, lalu pilih <b>Expiration</b>.</li>
+<li>Di <b>Repository access</b>, pilih <b>Only select repositories</b>, lalu pilih repository website ini saja.</li>
+<li>Di <b>Permissions</b>, tambahkan <b>Contents</b> dan ubah menjadi <b>Read and write</b>.</li>
+<li>Klik <b>Generate token</b>, salin, lalu tempel di sini.</li>
+</ol>
+<p class="hint" style="margin-top:20px;max-width:520px">Kunci ini seperti kata sandi. Jangan dibagikan, dan jangan centang “Ingat saya” di komputer umum.</p></div>
+</main>
+
+<style>
+#app{height:100%;display:grid;grid-template:auto minmax(0,1fr)/184px minmax(380px,1fr) minmax(0,1.15fr)}
+#bar{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 20px;border-bottom:1px solid var(--edge)}
+#bar h1{font-size:18px;margin-right:auto}#state{color:var(--soft)}#state.ok{color:var(--ok)}#state.bad{color:var(--bad)}
+#tabs{padding:20px 12px;border-right:1px solid var(--edge);display:flex;flex-direction:column;gap:4px;overflow:auto}
+#tabs button{min-height:44px;padding:8px 16px;border:0;border-radius:99px;background:none;text-align:left;cursor:pointer;color:var(--soft);font-weight:600}
+#tabs button:hover{background:var(--tint)}#tabs button[aria-current]{background:var(--ink);color:var(--bg)}#tabs .last{margin-top:auto;font-weight:400}
+#edit{overflow:auto;padding:clamp(20px,2.4vw,36px)}#form{max-width:680px;margin:0 auto;display:grid;gap:22px;padding-bottom:64px}
+#form h2{font-size:30px;letter-spacing:-.015em}#form h3{font-size:19px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.rowhead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.item{border-top:1px solid var(--line);padding-top:20px;display:grid;gap:16px}.tools{display:flex;gap:4px;align-items:center}
+.sect{border-top:1px solid var(--line);padding-top:22px;display:grid;gap:16px}
+.plist{list-style:none;display:grid}.plist li{display:grid;grid-template-columns:112px minmax(0,1fr) auto;gap:16px;align-items:center;padding-block:14px;border-top:1px solid var(--line)}
+.plist .open{border:0;background:none;padding:0;text-align:left;cursor:pointer;display:contents}.plist b{display:block}.plist small{font-size:14px;color:var(--soft)}
+.plist .open:hover b{text-decoration:underline;text-underline-offset:4px}.plist .open:focus-visible b{outline:2px solid var(--ink);outline-offset:3px}
+.th{width:100%;aspect-ratio:57/34;object-fit:cover;object-position:top;border:1px solid var(--edge);border-radius:6px;background:var(--tint);display:block}
+.shots{display:flex;flex-wrap:wrap;gap:12px}.shots>div{width:150px;display:grid;gap:4px}.shots .btn{min-height:36px}
+.gal{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;border-top:1px solid var(--edge);padding-top:16px;align-items:start}.gal .in{display:grid;gap:10px}
+.gal .lower{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}.gal select{width:auto;flex:1 1 150px}
+.pair{display:grid;grid-template-columns:120px minmax(0,1fr) 44px;gap:8px}
+.drop{border:1px dashed var(--soft);border-radius:8px;padding:18px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:0;font-weight:400;cursor:pointer;color:var(--soft)}.drop b{color:var(--ink)}.drop.over{background:var(--tint)}
+.face{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;align-items:center}.face img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:14px;background:var(--tint)}
+.sub button{min-height:44px;padding:6px 18px;font-weight:600}
+.pick{display:inline-flex;position:relative;margin:0}
+#view{background:var(--tint);border-left:1px solid var(--edge);display:grid;grid-template-rows:auto minmax(0,1fr)}
+#view .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px}
+.seg{display:flex;width:max-content;max-width:100%;border:1px solid var(--line);border-radius:99px;overflow:hidden;background:var(--bg)}.seg button{border:0;background:none;min-height:36px;padding:4px 14px;cursor:pointer}.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#stage{position:relative;overflow:hidden;margin:0 16px 16px;border:1px solid var(--line);border-radius:16px;background:var(--bg)}#stage iframe{position:absolute;top:0;left:0;border:0;transform-origin:0 0;background:var(--bg)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9;display:flex;align-items:center;gap:16px;width:max-content;max-width:calc(100% - 32px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:8px}
+#toast button{border:0;background:none;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:32px;white-space:nowrap}
+#peek{display:none}
+@media(max-width:1180px){#app{grid-template-columns:184px minmax(0,1fr)}#view{display:none}#bar .w{display:none}#peek{display:inline-flex}.peek #view{display:grid;grid-column:2}.peek #edit{display:none}}
+@media(max-width:760px){#app{grid-template:auto auto minmax(0,1fr)/minmax(0,1fr)}#tabs{flex-direction:row;overflow-x:auto;padding:8px 12px;border-right:0;border-bottom:1px solid var(--edge)}#tabs button{flex:none}#tabs .last{margin:0}.peek #view{grid-column:1}#view{border-left:0}#bar{padding:10px 16px}#bar h1{flex:1 0 auto}#bar .w{display:none}#state{flex:0 1 auto}#bar::after{content:'';order:1;flex:1 0 100%;height:0}#bar .btn{order:2;padding-inline:12px}}
+@media(max-width:520px){.two,.gal{grid-template-columns:minmax(0,1fr)}.plist li{grid-template-columns:84px minmax(0,1fr)}.plist .tools{grid-column:1/-1}.gal .th{max-width:200px}}
+</style>
+<div id="app" hidden>
+<header id="bar"><h1>CMS portfolio</h1><span id="state" role="status"></span>
+<button class="btn" id="peek" aria-pressed="false">Pratinjau</button>
+<a class="btn" id="visit" href="../" target="_blank" rel="noopener">Buka website</a>
+<button class="btn solid" id="save" disabled>Simpan<span class="w"> ke website</span></button></header>
+<nav id="tabs" aria-label="Bagian website"></nav>
+<main id="edit"><div id="form"></div></main>
+<section id="view" aria-label="Pratinjau website"><div class="top"><b>Pratinjau</b><div class="seg" role="group" aria-label="Ukuran layar"><button data-w="1280" aria-pressed="true">Desktop</button><button data-w="390" aria-pressed="false">HP</button></div></div>
+<div id="stage"><iframe id="frame" title="Pratinjau website"></iframe></div></section>
+</div>
+<div id="toast" role="status" hidden><span></span><button hidden>Batalkan</button></div>
+
+<script>const SITE='../',DEMO=false;</script>
+<script>
+{
+const $=id=>document.getElementById(id),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const IC={up:'M12 19V5M6 11l6-6 6 6',down:'M12 5v14M6 13l6 6 6-6',del:'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13',back:'M19 12H5M11 6l-6 6 6 6'};
+const icon=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[k]}"/></svg>`;
+const TABS=[['about','About'],['projects','Projects'],['career','Career'],['contact','Contact']];
+
+let S=null,tab='about',open=-1,sub='info',dirty=false,busy=false,demo=DEMO,gh=null,undo=null;
+const files={},unsaved=new Set();            // pictures added in this session: path -> data URL
+
+/* ---------- GitHub: the website's files live in one repository ---------- */
+class Fail extends Error{}
+async function api(path,opt={}){
+  let r;
+  try{r=await fetch(`https://api.github.com/repos/${encodeURIComponent(gh.owner)}/${encodeURIComponent(gh.repo)}${path}`,{cache:'no-store',method:opt.method||'GET',body:opt.body&&JSON.stringify(opt.body),headers:{Accept:opt.raw?'application/vnd.github.raw+json':'application/vnd.github+json',Authorization:'Bearer '+gh.token,'X-GitHub-Api-Version':'2022-11-28'}})}
+  catch{throw new Fail('GitHub tidak bisa dihubungi. Cek koneksi internet, lalu coba lagi.')}
+  if(!r.ok){
+    if(r.status===401)throw new Fail('Kunci akses salah atau sudah kedaluwarsa. Buat kunci baru di GitHub.');
+    if(r.status===403)throw new Fail('Kunci akses ini belum punya izin menyimpan. Ubah izin Contents menjadi Read and write.');
+    if(r.status===404)throw new Fail(opt.miss||'Repository tidak ditemukan. Cek username, nama repository, dan repository yang dipilih saat membuat kunci.');
+    if(r.status===409||r.status===422)throw new Fail('Isi website berubah dari tempat lain saat Anda menyimpan. Klik Simpan sekali lagi.');
+    throw new Fail('GitHub sedang bermasalah (kode '+r.status+'). Coba lagi beberapa menit lagi.');
+  }
+  return opt.raw?r.text():r.json();
+}
+const parse=t=>JSON.parse(t.slice(t.indexOf('{'),t.lastIndexOf('}')+1));
+const pack=c=>'// Isi website. File ini ditulis oleh CMS di /admin.\nconst CONTENT = '+JSON.stringify(c,null,2)+';\n';
+async function connect(o){
+  gh=o;
+  gh.branch=(await api('')).default_branch;
+  const text=await api('/contents/content.js?ref='+encodeURIComponent(gh.branch),{raw:true,miss:'File content.js tidak ada di repository ini. Pastikan semua isi folder website sudah diunggah.'});
+  gh.base=text;S=parse(text);
+}
+async function push(){
+  const ref='/git/ref/heads/'+gh.branch.split('/').map(encodeURIComponent).join('/');
+  const head=(await api(ref)).object.sha;
+  const now=await api('/contents/content.js?ref='+head,{raw:true});
+  if(now!==gh.base&&!gh.force){gh.force=true;throw new Fail('Isi website sudah diubah dari perangkat lain. Klik Simpan lagi untuk memakai versi ini, atau muat ulang halaman untuk mengambil versi terbaru.')}
+  const used=JSON.stringify(S),tree=[];
+  for(const p of unsaved){
+    if(!used.includes(JSON.stringify(p.replace(/^img\//,''))))continue;
+    const b=await api('/git/blobs',{method:'POST',body:{content:files[p].split(',')[1],encoding:'base64'}});
+    tree.push({path:p,mode:'100644',type:'blob',sha:b.sha});
+  }
+  S.versi=new Date().toISOString();
+  const text=pack(S);
+  tree.push({path:'content.js',mode:'100644',type:'blob',content:text});
+  const base=(await api('/git/commits/'+head)).tree.sha;
+  const t=await api('/git/trees',{method:'POST',body:{base_tree:base,tree}});
+  const c=await api('/git/commits',{method:'POST',body:{message:'Perbarui isi website lewat CMS',tree:t.sha,parents:[head]}});
+  await api('/git/refs/heads/'+gh.branch.split('/').map(encodeURIComponent).join('/'),{method:'PATCH',body:{sha:c.sha}});
+  gh.base=text;gh.force=false;unsaved.clear();drop();
+}
+async function waitLive(v){
+  for(let i=0;i<40;i++){
+    await new Promise(r=>setTimeout(r,i<3?5000:10000));
+    if(S.versi!==v)return;
+    try{const r=await fetch(SITE+'content.js?'+Date.now(),{cache:'no-store'});if(r.ok&&(await r.text()).includes(v)){if(!dirty)say('Website sudah diperbarui','ok');return}}catch{}
+  }
+  if(!dirty)say('Tersimpan. Website menyusul dalam beberapa menit','ok');
+}
+
+/* ---------- Status and preview ---------- */
+function say(t,c=''){$('state').textContent=t;$('state').className=c}
+function toast(t,back,label,act){
+  const b=$('toast');b.hidden=false;b.firstElementChild.textContent=t;b.lastElementChild.hidden=!back&&!act;b.lastElementChild.textContent=label||'Batalkan';undo=back||null;toast.act=act||null;
+  clearTimeout(toast.t);toast.t=setTimeout(()=>b.hidden=true,back||act?9000:5000);
+}
+$('toast').lastElementChild.onclick=()=>{if(toast.act)return toast.act();if(undo){const u=undo;undo=null;S=JSON.parse(u.s);open=u.open;touch();draw()}$('toast').hidden=true};
+const DRAFT='cms-draf';let draftTimer;
+function touch(){dirty=true;$('save').disabled=busy;say(demo?'Mode coba':'Belum disimpan');later();if(!demo){clearTimeout(draftTimer);draftTimer=setTimeout(keep,800)}}
+function keep(){
+  const g={};unsaved.forEach(k=>g[k]=files[k]);
+  try{localStorage.setItem(DRAFT,JSON.stringify({repo:gh.owner+'/'+gh.repo,versi:S.versi,S,g}));say('Belum disimpan. Draf aman di browser ini')}
+  catch{try{localStorage.removeItem(DRAFT)}catch{}}      // too many pictures for the browser: no draft
+}
+const drop=()=>{clearTimeout(draftTimer);try{localStorage.removeItem(DRAFT)}catch{}};
+function offer(){
+  let d=null;try{d=JSON.parse(localStorage.getItem(DRAFT))}catch{}
+  if(!d?.S||d.repo!==gh.owner+'/'+gh.repo||d.versi!==S.versi)return drop();
+  Object.entries(d.g||{}).forEach(([k,v])=>{files[k]=v;unsaved.add(k)});S=d.S;dirty=true;$('save').disabled=false;draw(true);later();say('Belum disimpan. Draf aman di browser ini');
+  toast('Draf terakhir Anda dibuka kembali.',null,'Buang draf',()=>{drop();dirty=false;location.reload()});
+}
+let ready=false,sent=new Set(),timer;
+const later=()=>{clearTimeout(timer);timer=setTimeout(peek,180)};
+function peek(){
+  if(!ready||!S)return;
+  const g={};Object.keys(files).forEach(k=>{if(!sent.has(k)){g[k]=files[k];sent.add(k)}});
+  $('frame').contentWindow.postMessage({dari:'cms',isi:S,gambar:g,proyek:tab==='projects'?open:-1,bagian:peek.at===tab&&open<0?'':tab},'*');
+  peek.at=open<0?tab:'';
+}
+addEventListener('message',e=>{if(e.source===$('frame').contentWindow&&e.data?.dari==='website'){ready=true;sent=new Set();peek.at='';peek()}});
+let wide=1280;
+function fit(){const s=$('stage'),k=Math.min(1,s.clientWidth/wide),f=$('frame');if(!k)return;f.style.width=wide+'px';f.style.height=s.clientHeight/k+'px';f.style.transform=`scale(${k})`;f.style.left=Math.max(0,(s.clientWidth-wide*k)/2)+'px'}
+const ro=new ResizeObserver(fit);ro.observe($('stage'));
+$$('.seg button').forEach(b=>b.onclick=()=>{wide=+b.dataset.w;$$('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));fit();later()});
+$('peek').onclick=()=>{const on=$('app').classList.toggle('peek');$('peek').setAttribute('aria-pressed',on);$('peek').textContent=on?'Kembali mengedit':'Pratinjau';fit();later()};
+
+/* ---------- Form pieces. data-p is the place in the content, such as career.daftar.0.posisi ---------- */
+const at=p=>p.split('.').reduce((o,k)=>o?.[k],S);
+function put(p,v){const k=p.split('.'),l=k.pop();let o=S;k.forEach(x=>o=o[x]??(o[x]={}));o[l]=v}
+const field=(p,label,o={})=>{const id='f-'+p.replaceAll('.','-'),v=esc(o.csv?(at(p)||[]).join(', '):at(p));
+  return`<div><label for="${id}">${label}</label>${o.long?`<textarea id="${id}" data-p="${p}" rows="${o.long}">${v}</textarea>`:`<input id="${id}" data-p="${p}"${o.csv?' data-csv':''} value="${v}" type="${o.type||'text'}"${o.ph?` placeholder="${esc(o.ph)}"`:''}>`}${o.hint?`<p class="hint">${o.hint}</p>`:''}</div>`};
+const thumb=f=>f?`<img class="th" src="${esc(files['img/'+f]||SITE+'img/'+encodeURIComponent(f))}" alt="">`:'<span class="th"></span>';
+const tools=(list,i,n,name)=>`<div class="tools"><button type="button" class="btn plain sq" data-do="up" data-l="${list}" data-i="${i}" aria-label="Naikkan ${esc(name)}"${i?'':' disabled'}>${icon('up')}</button><button type="button" class="btn plain sq" data-do="down" data-l="${list}" data-i="${i}" aria-label="Turunkan ${esc(name)}"${i<n-1?'':' disabled'}>${icon('down')}</button><button type="button" class="btn plain sq bad" data-do="del" data-l="${list}" data-i="${i}" aria-label="Hapus ${esc(name)}">${icon('del')}</button></div>`;
+const upload=(to,text,o={})=>`<label class="pick"><input type="file" data-up="${to}" accept="${o.accept||'image/*'}"${o.multi?' multiple':''}><span class="btn">${text}</span></label>`;
+
+const pairs=(l,a,x,y)=>a.map((v,k)=>`<div class="pair"><input aria-label="Angka ${k+1}" data-p="${l}.${k}.0" value="${esc(v[0])}" placeholder="${x}"><input aria-label="Arti angka ${k+1}" data-p="${l}.${k}.1" value="${esc(v[1])}" placeholder="${y}"><button type="button" class="btn plain sq bad" data-do="del" data-l="${l}" data-i="${k}" aria-label="Hapus angka ${k+1}">${icon('del')}</button></div>`).join('');
+const VIEW={
+about:()=>`<h2>About</h2>
+${field('about.judul','Judul besar')}
+${field('about.pembuka','Kalimat pembuka',{long:2})}
+${field('about.paragraf','Paragraf',{long:4})}
+<div class="two">${field('about.nama','Nama',{hint:'Tampil di kiri atas dan di footer.'})}${field('about.lokasi','Lokasi',{hint:'Tampil di footer.'})}</div>
+<div class="sect"><h3>Foto</h3><div class="face"><img src="${esc(files['img/'+S.about.foto]||SITE+'img/'+encodeURIComponent(S.about.foto||''))}" alt="Foto sekarang"><div>${upload('foto','Ganti foto')}<p class="hint">Foto tegak 4:5 paling pas, misalnya 800 × 1000 px.</p></div></div></div>
+<div class="sect"><h3>CV</h3><div class="rowhead"><p>${S.about.cv?`File sekarang: <b>${esc(S.about.cv)}</b>`:'Belum ada CV. Tombol View CV tidak ditampilkan.'}</p>${upload('cv',S.about.cv?'Ganti PDF':'Pilih PDF',{accept:'application/pdf,.pdf'})}</div></div>`,
+
+career:()=>{const d=S.career.daftar;return`<div class="rowhead"><h2>Career</h2><button type="button" class="btn" data-do="add" data-l="career.daftar">Tambah pengalaman</button></div>
+${field('career.judul','Judul bagian')}
+${d.map((j,i)=>`<div class="item"><div class="rowhead"><h3>${esc(j.posisi||'Pengalaman baru')}</h3>${tools('career.daftar',i,d.length,j.posisi||'pengalaman')}</div>
+<div class="two">${field(`career.daftar.${i}.posisi`,'Posisi')}${field(`career.daftar.${i}.waktu`,'Waktu',{ph:'Feb 2025 – present'})}</div>
+${field(`career.daftar.${i}.tempat`,'Perusahaan atau kampus')}
+${field(`career.daftar.${i}.isi`,'Yang Anda kerjakan',{long:2})}</div>`).join('')||'<p class="hint">Belum ada pengalaman. Klik “Tambah pengalaman”.</p>'}`},
+
+projects:()=>open>=0?project(open):(d=>`<div class="rowhead"><h2>Projects</h2><button type="button" class="btn" data-do="add" data-l="projects.daftar">Tambah proyek</button></div>
+${field('projects.judul','Judul bagian')}
+<ul class="plist">${d.map((p,i)=>`<li><button type="button" class="open" data-do="open" data-i="${i}">${thumb(p.sampul?.[0]||p.galeri?.[0]?.gambar)}<span><b>${esc(p.judul||'Proyek baru')}</b><small>${esc(p.keterangan)}</small></span></button>${tools('projects.daftar',i,d.length,p.judul||'proyek')}</li>`).join('')}</ul>${d.length?'<p class="hint">Klik proyek untuk mengubah isinya. Urutan di sini sama dengan urutan di website.</p>':'<p class="hint">Belum ada proyek. Klik “Tambah proyek”.</p>'}`)(S.projects.daftar),
+
+contact:()=>{const d=S.contact.tautan;return`<h2>Contact</h2>
+${field('contact.judul','Judul besar')}
+${field('contact.email','Email',{type:'email'})}
+<div class="rowhead sect" style="display:flex"><h3>Link lain</h3><button type="button" class="btn" data-do="add" data-l="contact.tautan">Tambah link</button></div>
+${d.map((l,i)=>`<div class="item"><div class="rowhead"><h3>${esc(l.label||'Link baru')}</h3>${tools('contact.tautan',i,d.length,l.label||'link')}</div>
+<div class="two">${field(`contact.tautan.${i}.label`,'Nama',{ph:'Instagram'})}${field(`contact.tautan.${i}.teks`,'Teks yang tampil',{ph:'nama akun'})}</div>
+${field(`contact.tautan.${i}.url`,'Alamat link',{ph:'https://',type:'url'})}</div>`).join('')}`}};
+
+function project(i){
+  const b='projects.daftar.'+i,p=at(b),g=p.galeri,s=p.sampul,a=p.angka||[];
+  const part={
+info:()=>`${field(b+'.judul','Nama proyek')}
+${field(b+'.keterangan','Label',{ph:'Mobile app, 2027',hint:'Tampil di kartu proyek. Setiap koma menjadi label sendiri.'})}
+${field(b+'.ringkasan','Ringkasan',{long:3,hint:'Satu atau dua kalimat: proyek apa dan untuk siapa.'})}
+<div class="two">${field(b+'.peran','Peran',{ph:'UI/UX designer'})}${field(b+'.waktu','Waktu',{ph:'2027'})}</div>
+<div class="two">${field(b+'.tautan.url','Link proyek',{ph:'https://',type:'url',hint:'Boleh kosong.'})}${field(b+'.tautan.teks','Teks tombol link',{ph:'View on Behance'})}</div>`,
+gambar:()=>`<div class="rowhead"><h3>Gambar kartu</h3>${upload('sampul:'+i,'Tambah gambar',{multi:true})}</div>
+<p class="hint" style="margin:0">Pakai 1 gambar, atau 3 gambar untuk poster dan slide. Kalau kosong, gambar pertama di galeri yang dipakai.</p>
+<div class="shots">${s.map((f,k)=>`<div>${thumb(f)}<button type="button" class="btn plain bad" data-do="del" data-l="${b}.sampul" data-i="${k}">Hapus</button></div>`).join('')}</div>
+<div><label for="f-show">Ukuran kartu</label><select id="f-show" data-p="${b}.tampilan"><option value="">Biasa</option><option value="besar"${p.tampilan==='besar'?' selected':''}>Lebar, dengan ringkasan</option><option value="deret"${p.tampilan==='deret'?' selected':''}>Tiga gambar berjajar</option></select></div>
+<div class="sect"><h3>Galeri</h3>
+<label class="drop"><input type="file" data-up="galeri:${i}" accept="image/*" multiple><span><b>Pilih gambar</b> atau seret ke sini. Bisa beberapa sekaligus, ukurannya dikecilkan otomatis.</span></label>
+${g.map((x,k)=>`<div class="gal">${thumb(x.gambar)}<div class="in">${field(`${b}.galeri.${k}.teks`,'Keterangan gambar '+(k+1))}<div class="lower"><select aria-label="Lebar gambar ${k+1}" data-p="${b}.galeri.${k}.lebar"><option value="penuh">Lebar penuh</option><option value="setengah"${x.lebar==='setengah'?' selected':''}>Setengah lebar</option></select>${tools(b+'.galeri',k,g.length,'gambar '+(k+1))}</div></div></div>`).join('')}</div>`,
+cerita:()=>`<p class="hint" style="margin:0">Bagian ini boleh kosong, tetapi inilah yang paling dicari recruiter. Cukup 1–3 kalimat per kotak.</p>
+${field(b+'.masalah','Masalah',{long:3,hint:'Apa yang sulit bagi pengguna sebelum Anda mendesain ini?'})}
+${field(b+'.keputusan','Keputusan desain',{long:3,hint:'Apa yang Anda pilih, dan mengapa?'})}
+${field(b+'.hasil','Hasil',{long:3,hint:'Apa yang berubah setelahnya?'})}
+<div class="sect"><div class="rowhead"><h3>Hasil dalam angka</h3><button type="button" class="btn" data-do="add" data-l="${b}.angka">Tambah angka</button></div>
+<p class="hint" style="margin:0">Angka pertama juga tampil di kartu proyek.</p>${pairs(b+'.angka',a,'98/100','System Usability Scale')}</div>`};
+  return`<div><button type="button" class="btn" data-do="close">${icon('back')}<span style="margin-left:8px">Semua proyek</span></button></div>
+<h2>${esc(p.judul||'Proyek baru')}</h2>
+<div class="seg sub" role="group" aria-label="Isi proyek">${[['info','Info'],['gambar','Gambar'],['cerita','Cerita dan hasil']].map(([k,n])=>`<button type="button" data-do="sub" data-l="${k}" aria-pressed="${k===sub}">${n}</button>`).join('')}</div>
+${part[sub]()}`;
+}
+function draw(top){
+  $('tabs').innerHTML=TABS.map(([k,n])=>`<button type="button" data-tab="${k}"${k===tab?' aria-current="page"':''}>${n}</button>`).join('')+(DEMO?'':`<button type="button" class="last" data-tab="out">${demo?'Masuk':'Keluar'}</button>`);
+  const y=$('edit').scrollTop;$('form').innerHTML=VIEW[tab]();$('edit').scrollTop=top?0:y;
+}
+
+/* ---------- Editing ---------- */
+const BLANK={'career.daftar':()=>({waktu:'',posisi:'',tempat:'',isi:''}),'projects.daftar':()=>({judul:'',keterangan:'',ringkasan:'',peran:'',waktu:'',tautan:{teks:'',url:''},angka:[],sampul:[],galeri:[]}),'contact.tautan':()=>({label:'',teks:'',url:''}),angka:()=>['','']};
+$('tabs').onclick=e=>{const k=e.target.closest('button')?.dataset.tab;if(!k)return;if(k==='out')return leave();tab=k;open=-1;peek.at='';draw(true);later()};
+$('form').addEventListener('input',e=>{const p=e.target.dataset.p;if(p){const v=e.target.value;put(p,'csv' in e.target.dataset?v.split(',').map(x=>x.trim()).filter(Boolean):v);touch()}});
+$('form').addEventListener('change',e=>{
+  const p=e.target.dataset.p;
+  if(p?.endsWith('url')){const v=e.target.value.trim();const u=v&&!/^https?:\/\//i.test(v)?'https://'+v.replace(/^\/+/,''):v;if(u!==e.target.value){e.target.value=u;put(p,u);touch()}}
+  if(e.target.dataset.up){const f=[...e.target.files];e.target.value='';take(e.target.dataset.up,f)}
+});
+$('form').addEventListener('click',e=>{
+  const b=e.target.closest('[data-do]');if(!b)return;
+  const{do:act,l}=b.dataset,i=+b.dataset.i,snap={s:JSON.stringify(S),open};
+  if(act==='sub'){sub=l;draw(true);return}
+  if(act==='open'){open=i;sub='info';draw(true);later();return}
+  if(act==='close'){open=-1;peek.at='';draw(true);later();return}
+  if(!at(l))put(l,[]);
+  const a=at(l);
+  if(act==='add'){
+    const n=(BLANK[l]||BLANK.angka)();
+    if(l==='projects.daftar'){a.unshift(n);open=0;sub='info';draw(true)}
+    else if(l==='career.daftar'){a.unshift(n);draw()}
+    else{a.push(n);draw()}
+    const k=l==='projects.daftar'?'projects.daftar.0.judul':l==='career.daftar'?'career.daftar.0.posisi':l==='contact.tautan'?`${l}.${a.length-1}.label`:`${l}.${a.length-1}.0`;
+    $('form').querySelector(`[data-p="${k}"]`)?.focus();
+  }
+  if(act==='del'){a.splice(i,1);draw();toast('Sudah dihapus',snap)}
+  if(act==='up'||act==='down'){const j=i+(act==='up'?-1:1);[a[i],a[j]]=[a[j],a[i]];draw();const q=d=>$('form').querySelector(`[data-do="${d}"][data-l="${l}"][data-i="${j}"]:not([disabled])`);(q(act)||q(act==='up'?'down':'up'))?.focus()}
+  touch();
+});
+['dragover','dragleave','drop'].forEach(t=>$('form').addEventListener(t,e=>{const d=e.target.closest('.drop');if(!d)return;e.preventDefault();d.classList.toggle('over',t==='dragover');if(t==='drop')take(d.querySelector('input').dataset.up,[...e.dataTransfer.files])}));
+['dragover','drop'].forEach(t=>addEventListener(t,e=>e.preventDefault()));
+
+/* ---------- Pictures: made smaller here, before they are saved ---------- */
+const slug=s=>s.toLowerCase().replace(/\.[^.]+$/,'').normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'gambar';
+async function shrink(file,clear){
+  const u=URL.createObjectURL(file);
+  try{
+    const im=new Image();im.src=u;await im.decode();
+    const w=im.naturalWidth||1600,h=im.naturalHeight||1000,k=Math.min(1,1800/w,6000/h),c=document.createElement('canvas');
+    c.width=Math.round(w*k);c.height=Math.round(h*k);
+    const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,c.width,c.height);
+    if(clear&&/png|webp/.test(file.type)){
+      const d=x.getImageData(0,0,c.width,c.height).data;let holes=0;for(let i=3;i<d.length;i+=40)if(d[i]<200)holes++;
+      if(holes>d.length/40*.02)return c.toDataURL('image/webp',.9);
+    }
+    x.globalCompositeOperation='destination-over';x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+    return c.toDataURL('image/jpeg',.85);
+  }finally{URL.revokeObjectURL(u)}
+}
+const readAs=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f)});
+let count=0;
+async function take(to,list){
+  if(!list.length)return;
+  const[kind,i]=to.split(':'),target=i===undefined?null:S.projects.daftar[+i];
+  if(kind==='cv'){
+    const f=list[0];
+    if(f.type!=='application/pdf'&&!/\.pdf$/i.test(f.name))return toast('CV harus berupa file PDF.');
+    if(f.size>10e6)return toast('PDF terlalu besar. Batasnya 10 MB.');
+    const n=(S.about.nama||'CV').normalize('NFD').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'')+'_CV.pdf';
+    files[n]='data:application/pdf;base64,'+(await readAs(f)).split(',')[1];unsaved.add(n);sent.delete(n);S.about.cv=n;touch();draw();return;
+  }
+  say('Memproses gambar…');const bad=[];
+  for(const f of kind==='foto'?list.slice(0,1):list){
+    try{
+      const d=await shrink(f,kind==='foto'),n=slug(f.name)+'-'+Date.now().toString(36)+(count++).toString(36)+'.'+({'image/webp':'webp','image/png':'png'}[d.slice(5,d.indexOf(';'))]||'jpg');
+      files['img/'+n]=d;unsaved.add('img/'+n);
+      if(kind==='foto')S.about.foto=n;
+      if(kind==='sampul')target.sampul.push(n);
+      if(kind==='galeri')target.galeri.push({gambar:n,teks:'',lebar:'penuh'});
+    }catch{bad.push(f.name)}
+  }
+  touch();draw();
+  if(bad.length)toast('Tidak bisa dibuka: '+bad.join(', ')+'. Pakai file JPG atau PNG.');
+}
+
+/* ---------- Save, sign in, sign out ---------- */
+function check(){
+  const p=S.projects.daftar.findIndex(x=>!x.judul?.trim());
+  if(p>=0){tab='projects';open=p;sub='info';draw(true);later();$('form').querySelector('[data-p$=".judul"]').focus();return'Proyek ini belum punya nama.'}
+  const c=S.career.daftar.findIndex(x=>!x.posisi?.trim());
+  if(c>=0){tab='career';open=-1;draw();$('form').querySelector(`[data-p="career.daftar.${c}.posisi"]`).focus();return'Ada pengalaman yang belum punya posisi.'}
+  return'';
+}
+$('save').onclick=async()=>{
+  const m=check();if(m)return toast(m);
+  if(demo)return toast('Ini mode coba, jadi perubahan tidak disimpan ke website.');
+  busy=true;$('save').disabled=true;$('toast').hidden=true;say('Menyimpan…');
+  const before=JSON.stringify(S);
+  try{
+    await push();
+    const same=JSON.stringify({...S,versi:0})===JSON.stringify({...JSON.parse(before),versi:0});
+    dirty=!same;say(dirty?'Belum disimpan':'Tersimpan. Website diperbarui sebentar lagi…','ok');if(!dirty)waitLive(S.versi);
+  }catch(e){say('Gagal menyimpan','bad');toast(e instanceof Fail?e.message:'Gagal menyimpan. Coba lagi.');console.error(e)}
+  busy=false;$('save').disabled=!dirty;
+};
+addEventListener('beforeunload',e=>{if(dirty&&!demo)e.preventDefault()});
+const KEY='cms-portfolio',store={get(){for(const s of['sessionStorage','localStorage'])try{const v=JSON.parse(self[s].getItem(KEY));if(v?.token)return v}catch{}return null},set(v,keep){try{(keep?localStorage:sessionStorage).setItem(KEY,JSON.stringify(v))}catch{}},clear(){for(const s of['sessionStorage','localStorage'])try{self[s].removeItem(KEY)}catch{}}};
+function start(){$('login').hidden=true;$('app').hidden=false;dirty=false;say(demo?'Mode coba: tidak disimpan ke website':'Semua tersimpan');$('save').disabled=!demo;draw(true);$('frame').src=SITE+'index.html';fit()}
+function leave(){if(dirty&&!demo&&!leave.sure){leave.sure=true;toast('Ada perubahan yang belum disimpan. Klik Keluar lagi untuk membuangnya.');setTimeout(()=>leave.sure=false,5000);return}store.clear();drop();dirty=false;location.reload()}
+function trial(){
+  demo=true;const s=document.createElement('script');s.src=SITE+'content.js';
+  s.onload=()=>{S=JSON.parse(JSON.stringify(CONTENT));start();self.claude?.hot?.ready?.(d=>{if(d?.S){S=d.S;tab=d.tab;open=d.open;draw(true);touch()}})};
+  s.onerror=()=>fail('Isi website tidak bisa dibuka. Muat ulang halaman ini.');document.body.append(s);
+}
+self.claude?.hot?.snapshot?.(()=>demo&&dirty&&!unsaved.size?{S,tab,open}:{});
+function fail(t){$('login').hidden=false;$('loginerr').hidden=false;$('loginerr').textContent=t}
+async function enter(o,remember){
+  $('loginbtn').disabled=true;$('loginbtn').textContent='Memeriksa…';$('loginerr').hidden=true;
+  try{await connect({...o});if(remember!==undefined)store.set(o,remember);start();offer()}
+  catch(e){console.error(e);fail(e instanceof Fail?e.message:'Isi website tidak bisa dibaca. Cek file content.js di repository.')}
+  $('loginbtn').disabled=false;$('loginbtn').textContent='Masuk';
+}
+$('loginform').onsubmit=e=>{e.preventDefault();enter({owner:$('owner').value.trim(),repo:$('repo').value.trim(),token:$('token').value.trim()},$('keep').checked)};
+$('trybtn').onclick=trial;
+{
+  const h=location.hostname.match(/^([\w-]+)\.github\.io$/i),seg=location.pathname.split('/').filter(Boolean)[0];
+  if(h){$('owner').value=h[1];$('repo').value=seg&&seg!=='admin'?seg:h[1].toLowerCase()+'.github.io'}
+  const saved=store.get();
+  if(DEMO)trial();
+  else if(saved){$('owner').value=saved.owner;$('repo').value=saved.repo;$('login').hidden=false;enter(saved)}
+  else $('login').hidden=false;
+}
+}
+
+</script>
+</body>
+</html>
