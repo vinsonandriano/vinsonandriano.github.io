@@ -253,9 +253,8 @@ ${field(b+'.ringkasan','Ringkasan',{long:3,hint:'Satu atau dua kalimat: proyek a
 <div class="two">${field(b+'.peran','Peran',{ph:'UI/UX designer'})}${field(b+'.waktu','Waktu',{ph:'2027'})}</div>
 <div class="two">${field(b+'.tautan.url','Link proyek',{ph:'https://',type:'url',hint:'Boleh kosong.'})}${field(b+'.tautan.teks','Teks tombol link',{ph:'View on Behance'})}</div>`,
 gambar:()=>`<div class="rowhead"><h3>Gambar kartu</h3>${upload('sampul:'+i,'Tambah gambar',{multi:true})}</div>
-<p class="hint" style="margin:0">Pakai 1 gambar, atau 3 gambar untuk poster dan slide. Kalau kosong, gambar pertama di galeri yang dipakai.</p>
+<p class="hint" style="margin:0">Pakai 1 gambar berukuran <b>1800 × 1074 px</b>, atau 3 poster tegak 4:5. Kalau kosong, gambar pertama di galeri yang dipakai.</p>
 <div class="shots">${s.map((f,k)=>`<div>${thumb(f)}<button type="button" class="btn plain bad" data-do="del" data-l="${b}.sampul" data-i="${k}">Hapus</button></div>`).join('')}</div>
-<div><label for="f-show">Ukuran kartu</label><select id="f-show" data-p="${b}.tampilan"><option value="">Biasa</option><option value="besar"${p.tampilan==='besar'?' selected':''}>Lebar, dengan ringkasan</option><option value="deret"${p.tampilan==='deret'?' selected':''}>Tiga gambar berjajar</option></select></div>
 <div class="sect"><h3>Galeri</h3>
 <label class="drop"><input type="file" data-up="galeri:${i}" accept="image/*" multiple><span><b>Pilih gambar</b> atau seret ke sini. Bisa beberapa sekaligus, ukurannya dikecilkan otomatis.</span></label>
 ${g.map((x,k)=>`<div class="gal">${thumb(x.gambar)}<div class="in">${field(`${b}.galeri.${k}.teks`,'Keterangan gambar '+(k+1))}<div class="lower"><select aria-label="Lebar gambar ${k+1}" data-p="${b}.galeri.${k}.lebar"><option value="penuh">Lebar penuh</option><option value="setengah"${x.lebar==='setengah'?' selected':''}>Setengah lebar</option></select>${tools(b+'.galeri',k,g.length,'gambar '+(k+1))}</div></div></div>`).join('')}</div>`,

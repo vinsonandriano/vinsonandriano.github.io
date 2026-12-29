@@ -72,18 +72,16 @@ h1{font-size:clamp(42px,6vw,82px);line-height:1.03}
 #projects{padding-block:clamp(72px,10vw,144px)}
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,1.6vw,22px);margin-top:clamp(28px,4vw,56px)}
 .card{display:flex;flex-direction:column;background:var(--card);border-radius:clamp(26px,2.6vw,36px);padding:clamp(8px,.9vw,12px);text-decoration:none;transition:background-color .3s}
-.lead,.row{grid-column:1/-1}
-.pic{position:relative;overflow:hidden;border-radius:clamp(20px,2vw,26px);aspect-ratio:57/34;background:var(--mid)}.lead .pic{aspect-ratio:2/1}
+.pic{position:relative;overflow:hidden;border-radius:clamp(20px,2vw,26px);aspect-ratio:57/34;background:var(--mid)}
 .pic>img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;padding-inline:7%;background:#D9D9DB}
 .trio>img{height:auto;aspect-ratio:4/5;border-radius:10px;box-shadow:0 12px 30px rgba(0,0,0,.2);transition:rotate .4s,translate .4s}.trio>img:nth-of-type(1){rotate:-7deg;translate:8% 3%}.trio>img:nth-of-type(2){z-index:1}.trio>img:nth-of-type(3){rotate:7deg;translate:-8% 3%}
-.slides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,.9vw,12px)}.slides img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:clamp(18px,1.8vw,24px)}
 .cap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px 16px;padding:16px 8px 10px 12px;flex:1}.cap .tags{grid-column:1/-1;align-self:end}.cap p{color:var(--soft);margin-top:4px;max-width:46em}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .go{flex:none;width:48px;height:48px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;transition:rotate .3s}
 .proof{background:var(--ink);color:#fff;font-weight:600}
 @media(hover:hover){.card:hover{background:var(--mid)}.card:hover .pic:not(.trio)>img{transform:scale(1.03)}.card:hover .go{rotate:-45deg}.card:hover .trio>img:nth-of-type(1){rotate:-11deg;translate:2% 3%}.card:hover .trio>img:nth-of-type(3){rotate:11deg;translate:-2% 3%}}
-@media(max-width:699px){.cards{grid-template-columns:minmax(0,1fr)}.lead .pic{aspect-ratio:57/34}.slides{grid-template-columns:repeat(2,minmax(0,1fr))}.slides img:first-child{grid-column:1/-1}}
+@media(max-width:699px){.cards{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section id="projects"><div class="wrap">
 <h2 data-enter="0" id="projects-title"></h2>
@@ -184,20 +182,14 @@ function render(C){
     const base=String(x.judul||'project').toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'project';
     let id=base,n=2;while(taken.has(id))id=base+'-'+n++;taken.add(id);
     const galeri=x.galeri||[],s=x.sampul?.length?x.sampul:galeri[0]?[galeri[0].gambar]:[];
-    return{...x,id,galeri,sampul:s,angka:x.angka||[],show:x.tampilan==='deret'&&s.length<3?'':x.tampilan||''};
+    return{...x,id,galeri,sampul:s,angka:x.angka||[],show:x.tampilan||''};
   });
-  // An odd run of normal cards would leave a gap, so its first card goes wide
-  for(let i=0;i<items.length;){
-    if(items[i].show){i++;continue}
-    let j=i;while(j<items.length&&!items[j].show)j++;
-    if((j-i)%2)items[i].show='besar';
-    i=j;
-  }
   const tags=(x,y)=>`<div class="tags">${String(x.keterangan||'').split(',').map(t=>t.trim()).filter(Boolean).map(t=>`<span class="pill">${esc(t)}</span>`).join('')}${y}</div>`;
   $('cards').innerHTML=items.map((x,i)=>{
-    const imgs=x.sampul.slice(0,3).map((f,n)=>pic(f,n?'':x.judul)).join(''),y=x.angka[0]?`<span class="pill proof">${esc(x.angka[0][0])} ${esc(x.angka[0][1])}</span>`:'';
-    const art=x.show==='deret'?`<div class="slides">${imgs}</div>`:`<div class="pic${x.sampul.length>2?' trio':''}">${x.sampul.length>2?imgs:imgs.split('>')[0]+(imgs?'>':'')}</div>`;
-    return`<a class="card${x.show==='besar'?' lead':x.show==='deret'?' row':''}" data-enter="${i%2?0:80}" href="#${x.id}">${art}<div class="cap"><div><h3>${esc(x.judul)}</h3>${x.show==='besar'?`<p>${esc(x.ringkasan)}</p>`:''}</div><span class="go">${arrow}</span>${tags(x,y)}</div></a>`;
+    // Every card has the same size: one picture, or three posters fanned out
+    const fan=x.sampul.length>2&&x.show!=='deret',imgs=x.sampul.slice(0,fan?3:1).map((f,n)=>pic(f,n?'':x.judul)).join('');
+    const y=x.angka[0]?`<span class="pill proof">${esc(x.angka[0][0])} ${esc(x.angka[0][1])}</span>`:'';
+    return`<a class="card" data-enter="${i%2?0:80}" href="#${x.id}"><div class="pic${fan?' trio':''}">${imgs}</div><div class="cap"><h3>${esc(x.judul)}</h3><span class="go">${arrow}</span>${tags(x,y)}</div></a>`;
   }).join('');
   $('pages').innerHTML=items.map((x,i)=>{
     const n=items[(i+1)%items.length],u=web(x.tautan?.url),more=items.length>1;
