@@ -1,6 +1,6 @@
 // Isi website. File ini ditulis oleh CMS di /admin.
 const CONTENT = {
-  "versi": "2026-12-29T07:56:50.924Z",
+  "versi": "2026-12-29T09:03:12.310Z",
   "about": {
     "nama": "Vinson Andriano",
     "lokasi": "",
@@ -142,36 +142,39 @@ const CONTENT = {
       },
       {
         "judul": "Flex Academy",
-        "keterangan": "Landing page concept, 2026",
-        "ringkasan": "A landing page for a short-term rental academy, written for beginners and for operators who want to grow.",
-        "peran": "UI/UX designer",
+        "keterangan": "Landing Page Concept, 2026",
+        "ringkasan": "A landing page concept for a short-term rental academy. It guides two very different visitors, beginners and growing operators, to the right next step.",
+        "peran": "UI/UX Designer",
         "waktu": "2026",
         "tautan": {
           "teks": "View on Behance",
           "url": "https://www.behance.net/gallery/256757537/Flex-Academy-One-Front-Door-Two-Paths"
         },
-        "sampul": [
-          "flex-laptop.jpg"
-        ],
+        "sampul": [],
         "galeri": [
           {
-            "gambar": "flex-laptop.jpg",
-            "teks": "Landing page on a laptop",
+            "gambar": "01-my8h85g56.jpg",
+            "teks": "",
             "lebar": "penuh"
           },
           {
-            "gambar": "flex-page.jpg",
-            "teks": "Landing page",
-            "lebar": "setengah"
+            "gambar": "macbook-pro-16-my8h8kys8.jpg",
+            "teks": "First screen: one promise, two ways to start",
+            "lebar": "penuh"
           },
           {
-            "gambar": "flex-mobile.jpg",
-            "teks": "Mobile version",
-            "lebar": "setengah"
+            "gambar": "frame-4-my8h8vqg9.jpg",
+            "teks": "Two tracks, so beginners and operators each find their own path",
+            "lebar": "penuh"
           },
           {
-            "gambar": "flex-booking.jpg",
-            "teks": "Webinar registration and call booking",
+            "gambar": "07-my8h97rha.jpg",
+            "teks": "The same choice on a phone",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "08-my8h9wi7b.jpg",
+            "teks": "Webinar sign-up and call booking",
             "lebar": "penuh"
           }
         ]
@@ -244,23 +247,23 @@ const CONTENT = {
             "lebar": "penuh"
           },
           {
-            "gambar": "image-361-my8et2nh5.jpg",
-            "teks": "Design system: colors, icons, components and mascot",
-            "lebar": "penuh"
-          },
-          {
             "gambar": "image-360-my8et2iq4.jpg",
             "teks": "What students struggled with",
             "lebar": "penuh"
           },
           {
             "gambar": "image-359-my8et2eu3.jpg",
-            "teks": "From wireframe to final screen",
+            "teks": "Task flow in wireframes",
             "lebar": "penuh"
           },
           {
             "gambar": "image-358-my8et2ap2.jpg",
             "teks": "Career suggestions based on each student's courses",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "image-361-my8et2nh5.jpg",
+            "teks": "Design system: colors, icons, components and mascot",
             "lebar": "penuh"
           },
           {
