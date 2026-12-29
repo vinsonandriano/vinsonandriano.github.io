@@ -1,6 +1,6 @@
 // Isi website. File ini ditulis oleh CMS di /admin.
 const CONTENT = {
-  "versi": "2026-12-28",
+  "versi": "2026-12-29T07:05:03.614Z",
   "about": {
     "nama": "Vinson Andriano",
     "lokasi": "Medan, Indonesia",
@@ -391,7 +391,7 @@ const CONTENT = {
     ]
   },
   "contact": {
-    "judul": "Let’s work together",
+    "judul": "Let’s Work Together",
     "email": "vinsonandriano@gmail.com",
     "tautan": [
       {
