@@ -1,6 +1,6 @@
 // Isi website. File ini ditulis oleh CMS di /admin.
 const CONTENT = {
-  "versi": "2026-12-29T09:16:45.270Z",
+  "versi": "2026-12-29T09:27:46.253Z",
   "about": {
     "nama": "Vinson Andriano",
     "lokasi": "",
@@ -37,8 +37,8 @@ const CONTENT = {
     "judul": "Selected Projects",
     "daftar": [
       {
-        "judul": "Kiosk Paymnet",
-        "keterangan": "Kiosk, 2026",
+        "judul": "Kiosk Payment",
+        "keterangan": "Self-Service Kiosk, 2026",
         "ringkasan": "A bilingual self-service kiosk where patients find, review and pay their hospital bill with QRIS in four steps, then get the receipt on WhatsApp.",
         "peran": "UI/UX Designer",
         "waktu": "2026",
@@ -47,7 +47,9 @@ const CONTENT = {
           "url": "https://www.behance.net/gallery/260088343/Self-Service-Payment-Kiosk-Hospital-UIUX-Case-Study"
         },
         "angka": [],
-        "sampul": [],
+        "sampul": [
+          "1-my8i0mjpl.jpg"
+        ],
         "galeri": [
           {
             "gambar": "cover-my8hpbqtc.jpg",
