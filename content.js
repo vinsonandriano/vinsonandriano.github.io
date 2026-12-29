@@ -1,12 +1,12 @@
 // Isi website. File ini ditulis oleh CMS di /admin.
 const CONTENT = {
-  "versi": "2026-12-29T07:05:03.614Z",
+  "versi": "2026-12-29T07:35:49.642Z",
   "about": {
     "nama": "Vinson Andriano",
-    "lokasi": "Medan, Indonesia",
+    "lokasi": "",
     "judul": "Hi, I’m Vinson Andriano",
-    "pembuka": "I’m a UI/UX and visual designer in Medan, Indonesia.",
-    "paragraf": "For nearly two years I’ve designed the patient website, CMS and dashboards for a group of 11 hospitals. I also design brand identities, posters and presentations.",
+    "pembuka": "I’m a UI/UX Designer and Visual Designer ",
+    "paragraf": "With a degree in information systems, I turn complex data and long forms into screens that are easy to follow. My work covers websites, dashboards and mobile apps, as well as brand identities, posters and presentations.",
     "foto": "portrait.jpg",
     "cv": "Vinson_Andriano_CV.pdf"
   },
@@ -14,39 +14,27 @@ const CONTENT = {
     "judul": "Career",
     "daftar": [
       {
-        "waktu": "Feb 2025 – present",
+        "waktu": "Feb 2025 – Present",
         "posisi": "UI/UX Designer",
-        "tempat": "Murni Teguh Hospitals (PT Murni Sadar Tbk)",
-        "isi": "I design the patient website for 11 hospitals, the CMS behind it, and dashboards for revenue and insurance claims."
+        "tempat": "Murni Teguh Hospitals",
+        "isi": "I design medical information systems, hospital websites and mobile app for patient and staff, and keep improving them with feedback from staff and patients."
       },
       {
         "waktu": "Sep 2024 – Jan 2025",
         "posisi": "Finance Receivables Admin",
         "tempat": "PT Alfa Scorpii",
-        "isi": "I verified daily sales and payment records and ran cash audits."
+        "isi": "I verified daily sales and payment records and ran routine and surprise cash audits. I also enforced financial policies and acted on violations to help prevent fraud."
       },
       {
         "waktu": "May 2024 – Aug 2024",
         "posisi": "IT Channel Operation Staff",
         "tempat": "PT Bank Mestika Dharma Tbk",
-        "isi": "I resolved internet banking, mobile banking and ATM issues, and ran SQL queries on Oracle databases."
-      },
-      {
-        "waktu": "Apr 2024 – Jul 2024",
-        "posisi": "Deputy Project Manager, Design and Multimedia",
-        "tempat": "Student Election Committee, Universitas Pelita Harapan",
-        "isi": "My division published more than 60 Instagram posts and 300 stories in three months."
-      },
-      {
-        "waktu": "Aug 2021 – Nov 2025",
-        "posisi": "Bachelor of Information Systems",
-        "tempat": "Universitas Pelita Harapan, Medan",
-        "isi": "GPA 3.81/4.00"
+        "isi": "I monitored ATMs and cash recycling machines nationwide, and resolved technical issues across internet banking, mobile banking and ATMs."
       }
     ]
   },
   "projects": {
-    "judul": "Selected projects",
+    "judul": "Selected Projects",
     "daftar": [
       {
         "judul": "Murni Teguh website",
@@ -267,43 +255,69 @@ const CONTENT = {
       {
         "judul": "Goldee",
         "keterangan": "Brand identity, 2026",
-        "ringkasan": "Brand identity for a small 3D-printing brand that makes useful things for pets and people.",
-        "peran": "Brand designer",
+        "ringkasan": "Goldee is a small 3D-printing brand that makes useful things for pets and people. The brand can eventually expand into home décor, keychains, desk accessories, gifts, and other customized objects.",
+        "peran": "Designer",
         "waktu": "2026",
         "tautan": {
           "teks": "View on Behance",
           "url": "https://www.behance.net/gallery/257033027/Goldee-Brand-Identity-Visual-System"
         },
         "sampul": [
-          "goldee-logo.jpg"
+          "desktop-1-my8dsgtj0.jpg"
         ],
         "galeri": [
           {
-            "gambar": "goldee-logo.jpg",
-            "teks": "Logo",
+            "gambar": "desktop-1-my8dtdlv1.jpg",
+            "teks": "Primary logo",
             "lebar": "penuh"
           },
           {
-            "gambar": "goldee-name.jpg",
-            "teks": "How the name is built",
+            "gambar": "desktop-2-my8dw8zr3.jpg",
+            "teks": "What Goldee makes",
             "lebar": "penuh"
           },
           {
-            "gambar": "goldee-grid.jpg",
-            "teks": "Logo and symbol measurements",
-            "lebar": "setengah"
+            "gambar": "desktop-3-my8dwakh4.jpg",
+            "teks": "The name: gold for quality, dee for the third dimension",
+            "lebar": "penuh"
           },
           {
-            "gambar": "goldee-type.jpg",
-            "teks": "Typefaces",
-            "lebar": "setengah"
+            "gambar": "desktop-6-my8dwowl7.jpg",
+            "teks": "Storefront and street signage",
+            "lebar": "penuh"
           },
           {
-            "gambar": "goldee-sign.jpg",
-            "teks": "Signage mockups",
+            "gambar": "frame-2095586761-my8dwp39b.jpg",
+            "teks": "Logo spacing and proportions",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "desktop-6-1-my8dwoy58.jpg",
+            "teks": "The \"o\" symbol, cut into layers like a 3D print",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "desktop-7-my8dwp009.jpg",
+            "teks": "Tagline and tote bag",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "desktop-4-my8dwot25.jpg",
+            "teks": "Brand colors, shown as printing filament",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "desktop-5-my8dwoui6.jpg",
+            "teks": "Typefaces: Sora, DM Sans and JetBrains Mono",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "desktop-8-my8dwp1ya.jpg",
+            "teks": "Packaging mockups",
             "lebar": "penuh"
           }
-        ]
+        ],
+        "tampilan": ""
       },
       {
         "judul": "Posters and social media",
@@ -401,12 +415,12 @@ const CONTENT = {
       },
       {
         "label": "LinkedIn",
-        "teks": "vinson-andriano",
+        "teks": "Vinson Andriano",
         "url": "https://www.linkedin.com/in/vinson-andriano/"
       },
       {
         "label": "Behance",
-        "teks": "vinsonandriano",
+        "teks": "Vinson Andriano",
         "url": "https://www.behance.net/vinsonandriano"
       }
     ]
