@@ -1,11 +1,11 @@
 // Isi website. File ini ditulis oleh CMS di /admin.
 const CONTENT = {
-  "versi": "2026-12-29T09:03:12.310Z",
+  "versi": "2026-12-29T09:16:45.270Z",
   "about": {
     "nama": "Vinson Andriano",
     "lokasi": "",
     "judul": "Hi, I’m Vinson Andriano",
-    "pembuka": "I’m a UI/UX Designer and Visual Designer ",
+    "pembuka": "I’m a UI/UX Designer and Visual Designer.",
     "paragraf": "With a degree in information systems, I turn complex data and long forms into screens that are easy to follow. My work covers websites, dashboards and mobile apps, as well as brand identities, posters and presentations.",
     "foto": "portrait.jpg",
     "cv": "Vinson_Andriano_CV.pdf"
@@ -36,6 +36,43 @@ const CONTENT = {
   "projects": {
     "judul": "Selected Projects",
     "daftar": [
+      {
+        "judul": "Kiosk Paymnet",
+        "keterangan": "Kiosk, 2026",
+        "ringkasan": "A bilingual self-service kiosk where patients find, review and pay their hospital bill with QRIS in four steps, then get the receipt on WhatsApp.",
+        "peran": "UI/UX Designer",
+        "waktu": "2026",
+        "tautan": {
+          "teks": "View on Behance",
+          "url": "https://www.behance.net/gallery/260088343/Self-Service-Payment-Kiosk-Hospital-UIUX-Case-Study"
+        },
+        "angka": [],
+        "sampul": [],
+        "galeri": [
+          {
+            "gambar": "cover-my8hpbqtc.jpg",
+            "teks": "",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "03-my8hpbw8f.jpg",
+            "teks": "Four principles behind every screen",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "04-my8hpbxsg.jpg",
+            "teks": "Four steps, from ID number to receipt",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "05-my8hpc14h.jpg",
+            "teks": "Every error says what happened and what to do next",
+            "lebar": "penuh"
+          }
+        ],
+        "masalah": "After seeing the doctor, patients had to queue again at the cashier, and every payment needed a staff member.",
+        "keputusan": "Each screen asks for one thing, and every error explains what happened and what to do next, because there is no cashier to ask."
+      },
       {
         "judul": "Murni Teguh website",
         "keterangan": "Patient website, 2025 – present",
@@ -159,7 +196,7 @@ const CONTENT = {
           },
           {
             "gambar": "macbook-pro-16-my8h8kys8.jpg",
-            "teks": "First screen: one promise, two ways to start",
+            "teks": "One front door, two paths",
             "lebar": "penuh"
           },
           {
