@@ -1,6 +1,6 @@
 // Isi website. File ini ditulis oleh CMS di /admin.
 const CONTENT = {
-  "versi": "2026-12-30T02:32:59.756Z",
+  "versi": "2026-12-30T02:43:46.060Z",
   "about": {
     "nama": "Vinson Andriano",
     "lokasi": "",
@@ -376,28 +376,23 @@ const CONTENT = {
             "lebar": "penuh"
           },
           {
-            "gambar": "image-265-my9iot7d4.jpg",
-            "teks": "",
-            "lebar": "penuh"
-          },
-          {
             "gambar": "image-366-my9iotoc8.jpg",
-            "teks": "",
+            "teks": "User flow across the five main sections",
             "lebar": "penuh"
           },
           {
             "gambar": "image-363-my9iotbp5.jpg",
-            "teks": "",
+            "teks": "Conditions at a glance, and programs to join",
             "lebar": "penuh"
           },
           {
             "gambar": "image-364-my9iotfu6.jpg",
-            "teks": "",
+            "teks": "Logo and color system",
             "lebar": "penuh"
           },
           {
             "gambar": "image-365-my9iotjy7.jpg",
-            "teks": "",
+            "teks": "Usability test with five people\t",
             "lebar": "penuh"
           }
         ],
