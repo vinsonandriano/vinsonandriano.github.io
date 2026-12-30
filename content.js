@@ -1,6 +1,6 @@
 // Isi website. File ini ditulis oleh CMS di /admin.
 const CONTENT = {
-  "versi": "2026-12-30T03:13:33.190Z",
+  "versi": "2026-12-30T03:28:25.544Z",
   "about": {
     "nama": "Vinson Andriano",
     "lokasi": "",
@@ -74,6 +74,83 @@ const CONTENT = {
         ],
         "masalah": "After seeing the doctor, patients had to queue again at the cashier, and every payment needed a staff member.",
         "keputusan": "Each screen asks for one thing, and every error explains what happened and what to do next, because there is no cashier to ask."
+      },
+      {
+        "judul": "Murni Teguh Website",
+        "keterangan": "Patient Website, 2025 – Present",
+        "ringkasan": "A patient website that puts the most common tasks first: finding a doctor, registering online and booking a medical package.",
+        "peran": "UI/UX Designer",
+        "waktu": "2025 – Present",
+        "tautan": {
+          "teks": "Visit rsmurniteguh.com",
+          "url": "https://www.rsmurniteguh.com/"
+        },
+        "sampul": [
+          "cover-my9k2uqz9.jpg"
+        ],
+        "tampilan": "besar",
+        "galeri": [
+          {
+            "gambar": "image-368-my9k36jta.jpg",
+            "teks": "Search for a doctor or register, right from the homepage",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "image-379-my9k3avnc.jpg",
+            "teks": "Online registration: choose one of 11 hospitals",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "image-374-my9k3bs6i.jpg",
+            "teks": "Search for a doctor by name, or browse specialties from A to Z",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "image-371-my9k3b9af.jpg",
+            "teks": "Pick a date and time that is still open",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "image-369-my9k3ay4d.jpg",
+            "teks": "Booking confirmed, with a QR code",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "image-378-my9k3apgb.jpg",
+            "teks": "Book check-ups for several people in one order",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "image-375-my9k3bycj.jpg",
+            "teks": "Review the order and choose how to pay",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "image-376-my9k3c2qk.jpg",
+            "teks": "Check the order status after booking",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "image-373-my9k3bjph.jpg",
+            "teks": "Hospital profile, with location and contact details",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "image-377-my9k3c7ol.jpg",
+            "teks": "Log in with an email or phone number",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "image-372-my9k3bdag.jpg",
+            "teks": "Self-check tools for BMI, stress, heart risk and more",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "image-370-my9k3b1te.jpg",
+            "teks": "Links to the three Murni Teguh apps",
+            "lebar": "penuh"
+          }
+        ]
       },
       {
         "judul": "Flex Academy",
@@ -295,83 +372,6 @@ const CONTENT = {
         "masalah": "People who are active outdoors had trouble finding accurate weather and environmental information before heading out.",
         "keputusan": "We put weather, air quality and a clear warning on the home screen, so people can decide at a glance whether to go out. A map shows incidents nearby, and anyone can report one through chat.",
         "hasil": "In a usability test with five people, every tester gave the app a score of 95 or higher out of 100."
-      },
-      {
-        "judul": "Murni Teguh Website",
-        "keterangan": "Patient Website, 2025 – Present",
-        "ringkasan": "A patient website that puts the most common tasks first: finding a doctor, registering online and booking a medical package.",
-        "peran": "UI/UX Designer",
-        "waktu": "2025 – Present",
-        "tautan": {
-          "teks": "Visit rsmurniteguh.com",
-          "url": "https://www.rsmurniteguh.com/"
-        },
-        "sampul": [
-          "cover-my9k2uqz9.jpg"
-        ],
-        "tampilan": "besar",
-        "galeri": [
-          {
-            "gambar": "image-368-my9k36jta.jpg",
-            "teks": "Search for a doctor or register, right from the homepage",
-            "lebar": "penuh"
-          },
-          {
-            "gambar": "image-379-my9k3avnc.jpg",
-            "teks": "Online registration: choose one of 11 hospitals",
-            "lebar": "penuh"
-          },
-          {
-            "gambar": "image-374-my9k3bs6i.jpg",
-            "teks": "Search for a doctor by name, or browse specialties from A to Z",
-            "lebar": "penuh"
-          },
-          {
-            "gambar": "image-371-my9k3b9af.jpg",
-            "teks": "Pick a date and time that is still open",
-            "lebar": "penuh"
-          },
-          {
-            "gambar": "image-369-my9k3ay4d.jpg",
-            "teks": "Booking confirmed, with a QR code",
-            "lebar": "penuh"
-          },
-          {
-            "gambar": "image-378-my9k3apgb.jpg",
-            "teks": "Book check-ups for several people in one order",
-            "lebar": "penuh"
-          },
-          {
-            "gambar": "image-375-my9k3bycj.jpg",
-            "teks": "Review the order and choose how to pay",
-            "lebar": "penuh"
-          },
-          {
-            "gambar": "image-376-my9k3c2qk.jpg",
-            "teks": "Check the order status after booking",
-            "lebar": "penuh"
-          },
-          {
-            "gambar": "image-373-my9k3bjph.jpg",
-            "teks": "Hospital profile, with location and contact details",
-            "lebar": "penuh"
-          },
-          {
-            "gambar": "image-377-my9k3c7ol.jpg",
-            "teks": "Log in with an email or phone number",
-            "lebar": "penuh"
-          },
-          {
-            "gambar": "image-372-my9k3bdag.jpg",
-            "teks": "Self-check tools for BMI, stress, heart risk and more",
-            "lebar": "penuh"
-          },
-          {
-            "gambar": "image-370-my9k3b1te.jpg",
-            "teks": "Links to the three Murni Teguh apps",
-            "lebar": "penuh"
-          }
-        ]
       },
       {
         "judul": "Murni Teguh dashboards and CMS",
