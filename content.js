@@ -1,6 +1,6 @@
 // Isi website. File ini ditulis oleh CMS di /admin.
 const CONTENT = {
-  "versi": "2026-12-30T01:36:04.022Z",
+  "versi": "2026-12-30T02:32:59.756Z",
   "about": {
     "nama": "Vinson Andriano",
     "lokasi": "",
@@ -57,13 +57,13 @@ const CONTENT = {
             "lebar": "penuh"
           },
           {
-            "gambar": "03-my8hpbw8f.jpg",
-            "teks": "Four principles behind every screen",
+            "gambar": "04-my8hpbxsg.jpg",
+            "teks": "Four steps, from ID number to receipt",
             "lebar": "penuh"
           },
           {
-            "gambar": "04-my8hpbxsg.jpg",
-            "teks": "Four steps, from ID number to receipt",
+            "gambar": "03-my8hpbw8f.jpg",
+            "teks": "Four principles behind every screen",
             "lebar": "penuh"
           },
           {
@@ -74,6 +74,169 @@ const CONTENT = {
         ],
         "masalah": "After seeing the doctor, patients had to queue again at the cashier, and every payment needed a staff member.",
         "keputusan": "Each screen asks for one thing, and every error explains what happened and what to do next, because there is no cashier to ask."
+      },
+      {
+        "judul": "Flex Academy",
+        "keterangan": "Landing Page Concept, 2026",
+        "ringkasan": "A landing page concept for a short-term rental academy. It guides two very different visitors, beginners and growing operators, to the right next step.",
+        "peran": "UI/UX Designer",
+        "waktu": "2026",
+        "tautan": {
+          "teks": "View on Behance",
+          "url": "https://www.behance.net/gallery/256757537/Flex-Academy-One-Front-Door-Two-Paths"
+        },
+        "sampul": [],
+        "galeri": [
+          {
+            "gambar": "01-my8h85g56.jpg",
+            "teks": "",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "macbook-pro-16-my8h8kys8.jpg",
+            "teks": "One front door, two paths",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "frame-4-my8h8vqg9.jpg",
+            "teks": "Two tracks, so beginners and operators each find their own path",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "07-my8h97rha.jpg",
+            "teks": "The same choice on a phone",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "08-my8h9wi7b.jpg",
+            "teks": "Webinar sign-up and call booking",
+            "lebar": "penuh"
+          }
+        ]
+      },
+      {
+        "judul": "Kakak Tau",
+        "keterangan": "Learning App, Team of 3, 2022",
+        "ringkasan": "A learning app that uses AI to suggest career paths based on the courses each student takes. Finalist at the UNITY #10 national IT competition.",
+        "peran": "UI/UX Designer, Team of 3",
+        "waktu": "2022, Two Months",
+        "tautan": {
+          "teks": "View on Behance",
+          "url": "https://www.behance.net/gallery/186425675/Kakak-Tau-App-Design-UIUX-Case-Study"
+        },
+        "angka": [
+          [
+            "91%",
+            "of tasks completed smoothly"
+          ],
+          [
+            "5",
+            "people took the usability test"
+          ]
+        ],
+        "sampul": [
+          "cover-my9gr4zd1.jpg"
+        ],
+        "galeri": [
+          {
+            "gambar": "image-356-my8et21n0.jpg",
+            "teks": "",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "image-360-my8et2iq4.jpg",
+            "teks": "What students struggled with",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "image-359-my8et2eu3.jpg",
+            "teks": "Task flow in wireframes",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "image-358-my8et2ap2.jpg",
+            "teks": "Career suggestions based on each student's courses",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "image-361-my8et2nh5.jpg",
+            "teks": "Design system: colors, icons, components and mascot",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "image-357-my8et25g1.jpg",
+            "teks": "Usability test: 91% of tasks completed smoothly",
+            "lebar": "penuh"
+          }
+        ],
+        "tampilan": ""
+      },
+      {
+        "judul": "Goldee",
+        "keterangan": "Brand Identity, 2026",
+        "ringkasan": "Brand identity for a small 3D-printing brand that makes useful things for pets and people. The name joins \"gold\", for quality, with \"dee\", for the third dimension.",
+        "peran": "Designer",
+        "waktu": "2026",
+        "tautan": {
+          "teks": "View on Instagram",
+          "url": "https://www.instagram.com/goldee.pet/"
+        },
+        "sampul": [
+          "desktop-1-my8dsgtj0.jpg"
+        ],
+        "galeri": [
+          {
+            "gambar": "desktop-1-my8dtdlv1.jpg",
+            "teks": "Primary logo",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "desktop-2-my8dw8zr3.jpg",
+            "teks": "What Goldee makes",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "desktop-3-my8dwakh4.jpg",
+            "teks": "The name: gold for quality, dee for the third dimension",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "desktop-6-my8dwowl7.jpg",
+            "teks": "Storefront and street signage",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "frame-2095586761-my8dwp39b.jpg",
+            "teks": "Logo spacing and proportions",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "desktop-6-1-my8dwoy58.jpg",
+            "teks": "The \"o\" symbol, cut into layers like a 3D print",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "desktop-7-my8dwp009.jpg",
+            "teks": "Tagline and tote bag",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "desktop-4-my8dwot25.jpg",
+            "teks": "Brand colors, shown as printing filament",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "desktop-5-my8dwoui6.jpg",
+            "teks": "Typefaces: Sora, DM Sans and JetBrains Mono",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "desktop-8-my8dwp1ya.jpg",
+            "teks": "Packaging mockups",
+            "lebar": "penuh"
+          }
+        ],
+        "tampilan": ""
       },
       {
         "judul": "Murni Teguh website",
@@ -180,50 +343,11 @@ const CONTENT = {
         ]
       },
       {
-        "judul": "Flex Academy",
-        "keterangan": "Landing Page Concept, 2026",
-        "ringkasan": "A landing page concept for a short-term rental academy. It guides two very different visitors, beginners and growing operators, to the right next step.",
-        "peran": "UI/UX Designer",
-        "waktu": "2026",
-        "tautan": {
-          "teks": "View on Behance",
-          "url": "https://www.behance.net/gallery/256757537/Flex-Academy-One-Front-Door-Two-Paths"
-        },
-        "sampul": [],
-        "galeri": [
-          {
-            "gambar": "01-my8h85g56.jpg",
-            "teks": "",
-            "lebar": "penuh"
-          },
-          {
-            "gambar": "macbook-pro-16-my8h8kys8.jpg",
-            "teks": "One front door, two paths",
-            "lebar": "penuh"
-          },
-          {
-            "gambar": "frame-4-my8h8vqg9.jpg",
-            "teks": "Two tracks, so beginners and operators each find their own path",
-            "lebar": "penuh"
-          },
-          {
-            "gambar": "07-my8h97rha.jpg",
-            "teks": "The same choice on a phone",
-            "lebar": "penuh"
-          },
-          {
-            "gambar": "08-my8h9wi7b.jpg",
-            "teks": "Webinar sign-up and call booking",
-            "lebar": "penuh"
-          }
-        ]
-      },
-      {
         "judul": "Airex",
-        "keterangan": "Mobile app, team project, 2023",
-        "ringkasan": "A weather and environment app for people who are active outdoors.",
-        "peran": "UI/UX design, team project",
-        "waktu": "2023, six weeks",
+        "keterangan": "Mobile App, Team Project, 2023",
+        "ringkasan": "An app for people who are active outdoors. It brings weather, climate and environmental conditions together, so they can plan with confidence.",
+        "peran": "UI/UX Design, Team Project",
+        "waktu": "2023, Six Weeks",
         "tautan": {
           "teks": "View on Behance",
           "url": "https://www.behance.net/gallery/186241675/Environmental-Condition-Tracking-UIUX-Case-Study"
@@ -243,144 +367,43 @@ const CONTENT = {
           ]
         ],
         "sampul": [
-          "airex-card.jpg"
+          "cover-my9iop3u2.jpg"
         ],
         "galeri": [
           {
-            "gambar": "airex-cover.jpg",
-            "teks": "Case study cover",
-            "lebar": "penuh"
-          },
-          {
-            "gambar": "airex-test.jpg",
-            "teks": "Usability test results",
-            "lebar": "penuh"
-          }
-        ]
-      },
-      {
-        "judul": "Kakak Tau",
-        "keterangan": "Learning App, Team of 3, 2022",
-        "ringkasan": "Kakak Tau, an educational mobile application equipped with Artificial Intelligence, designed to create adaptive and personalized learning experiences for students. Finalist at the UNITY #10 national IT competition.",
-        "peran": "UI/UX Designer, Team of 3",
-        "waktu": "2022, Two Months",
-        "tautan": {
-          "teks": "View on Behance",
-          "url": "https://www.behance.net/gallery/186425675/Kakak-Tau-App-Design-UIUX-Case-Study"
-        },
-        "angka": [
-          [
-            "91%",
-            "of tasks completed smoothly"
-          ],
-          [
-            "5",
-            "people took the usability test"
-          ]
-        ],
-        "sampul": [
-          "cover-my9gr4zd1.jpg"
-        ],
-        "galeri": [
-          {
-            "gambar": "image-356-my8et21n0.jpg",
+            "gambar": "image-367-my9ioqxg3.jpg",
             "teks": "",
             "lebar": "penuh"
           },
           {
-            "gambar": "image-360-my8et2iq4.jpg",
-            "teks": "What students struggled with",
+            "gambar": "image-265-my9iot7d4.jpg",
+            "teks": "",
             "lebar": "penuh"
           },
           {
-            "gambar": "image-359-my8et2eu3.jpg",
-            "teks": "Task flow in wireframes",
+            "gambar": "image-366-my9iotoc8.jpg",
+            "teks": "",
             "lebar": "penuh"
           },
           {
-            "gambar": "image-358-my8et2ap2.jpg",
-            "teks": "Career suggestions based on each student's courses",
+            "gambar": "image-363-my9iotbp5.jpg",
+            "teks": "",
             "lebar": "penuh"
           },
           {
-            "gambar": "image-361-my8et2nh5.jpg",
-            "teks": "Design system: colors, icons, components and mascot",
+            "gambar": "image-364-my9iotfu6.jpg",
+            "teks": "",
             "lebar": "penuh"
           },
           {
-            "gambar": "image-357-my8et25g1.jpg",
-            "teks": "Usability test: 91% of tasks completed smoothly",
+            "gambar": "image-365-my9iotjy7.jpg",
+            "teks": "",
             "lebar": "penuh"
           }
         ],
-        "tampilan": ""
-      },
-      {
-        "judul": "Goldee",
-        "keterangan": "Brand Identity, 2026",
-        "ringkasan": "Goldee is a small 3D-printing brand that makes useful things for pets and people. The brand can eventually expand into home décor, keychains, desk accessories, gifts, and other customized objects.",
-        "peran": "Designer",
-        "waktu": "2026",
-        "tautan": {
-          "teks": "View on Instagram",
-          "url": "https://www.instagram.com/goldee.pet/"
-        },
-        "sampul": [
-          "desktop-1-my8dsgtj0.jpg"
-        ],
-        "galeri": [
-          {
-            "gambar": "desktop-1-my8dtdlv1.jpg",
-            "teks": "Primary logo",
-            "lebar": "penuh"
-          },
-          {
-            "gambar": "desktop-2-my8dw8zr3.jpg",
-            "teks": "What Goldee makes",
-            "lebar": "penuh"
-          },
-          {
-            "gambar": "desktop-3-my8dwakh4.jpg",
-            "teks": "The name: gold for quality, dee for the third dimension",
-            "lebar": "penuh"
-          },
-          {
-            "gambar": "desktop-6-my8dwowl7.jpg",
-            "teks": "Storefront and street signage",
-            "lebar": "penuh"
-          },
-          {
-            "gambar": "frame-2095586761-my8dwp39b.jpg",
-            "teks": "Logo spacing and proportions",
-            "lebar": "penuh"
-          },
-          {
-            "gambar": "desktop-6-1-my8dwoy58.jpg",
-            "teks": "The \"o\" symbol, cut into layers like a 3D print",
-            "lebar": "penuh"
-          },
-          {
-            "gambar": "desktop-7-my8dwp009.jpg",
-            "teks": "Tagline and tote bag",
-            "lebar": "penuh"
-          },
-          {
-            "gambar": "desktop-4-my8dwot25.jpg",
-            "teks": "Brand colors, shown as printing filament",
-            "lebar": "penuh"
-          },
-          {
-            "gambar": "desktop-5-my8dwoui6.jpg",
-            "teks": "Typefaces: Sora, DM Sans and JetBrains Mono",
-            "lebar": "penuh"
-          },
-          {
-            "gambar": "desktop-8-my8dwp1ya.jpg",
-            "teks": "Packaging mockups",
-            "lebar": "penuh"
-          }
-        ],
-        "tampilan": ""
+        "masalah": "People who are active outdoors had trouble finding accurate weather and environmental information before heading out.",
+        "keputusan": "We put weather, air quality and a clear warning on the home screen, so people can decide at a glance whether to go out. A map shows incidents nearby, and anyone can report one through chat.",
+        "hasil": "In a usability test with five people, every tester gave the app a score of 95 or higher out of 100."
       },
       {
         "judul": "Posters and social media",
