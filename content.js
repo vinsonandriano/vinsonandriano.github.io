@@ -1,6 +1,6 @@
 // Isi website. File ini ditulis oleh CMS di /admin.
 const CONTENT = {
-  "versi": "2026-12-30T03:10:27.889Z",
+  "versi": "2026-12-30T03:13:33.190Z",
   "about": {
     "nama": "Vinson Andriano",
     "lokasi": "",
@@ -313,62 +313,62 @@ const CONTENT = {
         "galeri": [
           {
             "gambar": "image-368-my9k36jta.jpg",
-            "teks": "",
+            "teks": "Search for a doctor or register, right from the homepage",
             "lebar": "penuh"
           },
           {
             "gambar": "image-379-my9k3avnc.jpg",
-            "teks": "",
+            "teks": "Online registration: choose one of 11 hospitals",
             "lebar": "penuh"
           },
           {
             "gambar": "image-374-my9k3bs6i.jpg",
-            "teks": "",
+            "teks": "Search for a doctor by name, or browse specialties from A to Z",
             "lebar": "penuh"
           },
           {
             "gambar": "image-371-my9k3b9af.jpg",
-            "teks": "",
+            "teks": "Pick a date and time that is still open",
             "lebar": "penuh"
           },
           {
             "gambar": "image-369-my9k3ay4d.jpg",
-            "teks": "",
+            "teks": "Booking confirmed, with a QR code",
             "lebar": "penuh"
           },
           {
             "gambar": "image-378-my9k3apgb.jpg",
-            "teks": "",
+            "teks": "Book check-ups for several people in one order",
             "lebar": "penuh"
           },
           {
             "gambar": "image-375-my9k3bycj.jpg",
-            "teks": "",
+            "teks": "Review the order and choose how to pay",
             "lebar": "penuh"
           },
           {
             "gambar": "image-376-my9k3c2qk.jpg",
-            "teks": "",
+            "teks": "Check the order status after booking",
             "lebar": "penuh"
           },
           {
             "gambar": "image-373-my9k3bjph.jpg",
-            "teks": "",
+            "teks": "Hospital profile, with location and contact details",
             "lebar": "penuh"
           },
           {
             "gambar": "image-377-my9k3c7ol.jpg",
-            "teks": "",
+            "teks": "Log in with an email or phone number",
             "lebar": "penuh"
           },
           {
             "gambar": "image-372-my9k3bdag.jpg",
-            "teks": "",
+            "teks": "Self-check tools for BMI, stress, heart risk and more",
             "lebar": "penuh"
           },
           {
             "gambar": "image-370-my9k3b1te.jpg",
-            "teks": "",
+            "teks": "Links to the three Murni Teguh apps",
             "lebar": "penuh"
           }
         ]
