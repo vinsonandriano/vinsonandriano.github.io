@@ -101,7 +101,6 @@ h1{font-size:clamp(42px,6vw,82px);line-height:1.03}
 .card{display:flex;flex-direction:column;background:var(--card);border-radius:clamp(26px,2.6vw,36px);padding:clamp(8px,.9vw,12px);text-decoration:none;transition:background-color .3s,scale .28s cubic-bezier(.3,1.5,.5,1);position:relative;-webkit-tap-highlight-color:transparent}.card:active{scale:.97}
 .hc{display:flex;align-items:flex-start;gap:clamp(8px,1vw,14px)}#count{flex:none;display:flex;overflow:hidden;height:1.3em;margin-top:.3em;font-size:clamp(16px,1.6vw,23px);line-height:1.3;font-weight:600;color:var(--soft)}#count span{display:block;height:1.3em;transform:translateY(calc(var(--n)*-1.3em))}#count i{display:block;font-style:normal;height:1.3em}
 .viewed{position:absolute;z-index:3;right:clamp(16px,1.7vw,24px);top:clamp(16px,1.7vw,24px);display:inline-flex;align-items:center;gap:6px;padding:6px 13px 6px 9px;border-radius:99px;background:var(--ink);color:var(--on);box-shadow:0 0 0 1.5px var(--on);font-size:13px;line-height:1.4;font-weight:600;scale:0;transition:scale .45s cubic-bezier(.3,1.6,.5,1);pointer-events:none}.viewed .ar{width:16px;height:16px;stroke-width:2.6}.seen .viewed{scale:1}
-.shut>img{clip-path:inset(100% 0 0 0)}
 .pic{position:relative;overflow:hidden;border-radius:clamp(20px,2vw,26px);aspect-ratio:57/34;background:var(--mid)}
 .pic>img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .5s cubic-bezier(.2,.7,.2,1),opacity .4s}
 .trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;padding-inline:7%;background:var(--mid)}
@@ -287,7 +286,7 @@ ${list.length>3?`<nav class="ticks" aria-label="Pictures">${list.map((g,i)=>`<bu
   // Pictures that are still loading get a grey frame
   $$('.pic,.shot:not(.pic)').forEach(b=>{
     const left=$$('img',b).filter(i=>!i.complete);if(!left.length)return;let n=left.length;b.classList.add('wait');
-    left.forEach(i=>['load','error'].forEach(k=>i.addEventListener(k,()=>{if(!--n){b.classList.remove('wait');b.dispatchEvent(new Event('ready'))}},{once:true})));
+    left.forEach(i=>['load','error'].forEach(k=>i.addEventListener(k,()=>{if(!--n)b.classList.remove('wait')},{once:true})));
   });
 }
 
@@ -304,7 +303,7 @@ function morph(a,b,change,closing){
     if(!e)return;const page=e.tagName==='DIALOG';let t,n;
     if(kind()==='sheet'){if(page){t=e;n='page'}}
     else if(kind()==='image'){t=e.querySelector(page?'.cover':'.pic');n='cover';const r=t?.getBoundingClientRect();if(r&&(r.bottom<60||r.top>innerHeight-60))t=null}
-    if(t){t.classList.remove('shut');t.style.viewTransitionName=n;named.push(t)}
+    if(t){t.style.viewTransitionName=n;named.push(t)}
   };
   clear();if(kind()!=='sheet'||closing)tag(a);root.classList.toggle('closing',!!closing);
   const t=last=document.startViewTransition(()=>{clear();change();if(kind()!=='sheet'||!closing)tag(b)});
@@ -602,12 +601,6 @@ if(!calm&&!preview&&'IntersectionObserver' in window){
     const fade=el.dataset.kind==='fade',below=el.getBoundingClientRect().top>innerHeight;
     const a=el.animate(fade?[{opacity:0},{opacity:1}]:[{opacity:0,transform:'translateY(24px)'},{opacity:1,transform:'none'}],{duration:fade?800:600,delay:innerWidth<600?0:+el.dataset.enter,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'});
     if(below){a.pause();when(el,()=>a.play())}
-  });
-  // Card pictures open from the bottom edge, once they have loaded
-  $$('.card').forEach((c,i)=>{
-    const p=c.querySelector('.pic');if(!p)return;p.classList.add('shut');
-    const open=()=>{if(!p.classList.contains('shut'))return;p.classList.remove('shut');$$('img',p).forEach((m,k)=>m.animate([{clipPath:'inset(100% 0 0 0)',scale:'1.16'},{clipPath:'inset(0 0 0 0)',scale:'1'}],{duration:950,delay:(innerWidth<700?0:i%2*110)+k*90,easing:'cubic-bezier(.2,.75,.2,1)',fill:'backwards'}))};
-    when(p,()=>{$$('img',p).forEach(m=>{m.loading='eager'});if(p.classList.contains('wait'))p.addEventListener('ready',open,{once:true});else open()});
   });
   $('links').classList.add('off');when($('links'),()=>$('links').classList.remove('off'));
   new IntersectionObserver(l=>l[0].target.classList.toggle('run',l.at(-1).isIntersecting)).observe(document.querySelector('footer'));
