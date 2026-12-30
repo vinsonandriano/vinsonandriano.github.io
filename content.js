@@ -1,6 +1,6 @@
 // Isi website. File ini ditulis oleh CMS di /admin.
 const CONTENT = {
-  "versi": "2026-12-30T02:43:46.060Z",
+  "versi": "2026-12-30T03:10:27.889Z",
   "about": {
     "nama": "Vinson Andriano",
     "lokasi": "",
@@ -239,110 +239,6 @@ const CONTENT = {
         "tampilan": ""
       },
       {
-        "judul": "Murni Teguh website",
-        "keterangan": "Patient website, 2025 – present",
-        "ringkasan": "A patient website for 11 hospitals, where people find doctors, register online and book medical packages.",
-        "peran": "UI/UX designer",
-        "waktu": "2025 – present",
-        "tautan": {
-          "teks": "Visit rsmurniteguh.com",
-          "url": "https://www.rsmurniteguh.com/"
-        },
-        "sampul": [
-          "web-cover.jpg"
-        ],
-        "tampilan": "besar",
-        "galeri": [
-          {
-            "gambar": "web-profile.jpg",
-            "teks": "Hospital profile",
-            "lebar": "penuh"
-          },
-          {
-            "gambar": "web-home-1.jpg",
-            "teks": "Homepage, upper half",
-            "lebar": "setengah"
-          },
-          {
-            "gambar": "web-home-2.jpg",
-            "teks": "Homepage, lower half",
-            "lebar": "setengah"
-          },
-          {
-            "gambar": "web-hospitals.jpg",
-            "teks": "Online registration: choose a hospital",
-            "lebar": "penuh"
-          },
-          {
-            "gambar": "web-specialties.jpg",
-            "teks": "Online registration: choose a specialty",
-            "lebar": "penuh"
-          },
-          {
-            "gambar": "web-packages.jpg",
-            "teks": "Medical packages",
-            "lebar": "penuh"
-          },
-          {
-            "gambar": "web-date.jpg",
-            "teks": "Package booking: pick a date",
-            "lebar": "setengah"
-          },
-          {
-            "gambar": "web-paid.jpg",
-            "teks": "Package booking: payment created",
-            "lebar": "setengah"
-          }
-        ]
-      },
-      {
-        "judul": "Murni Teguh dashboards and CMS",
-        "keterangan": "Internal tools, 2025 – present",
-        "ringkasan": "Dashboards for comparing revenue, bed occupancy, length of stay and insurance claims across hospitals, plus the CMS that staff use to update the website.",
-        "peran": "UI/UX designer",
-        "waktu": "2025 – present",
-        "sampul": [
-          "dash-cover.jpg"
-        ],
-        "galeri": [
-          {
-            "gambar": "dash-revenue.jpg",
-            "teks": "Revenue overview",
-            "lebar": "penuh"
-          },
-          {
-            "gambar": "dash-volume.jpg",
-            "teks": "Patient volume",
-            "lebar": "penuh"
-          },
-          {
-            "gambar": "claims-overview.jpg",
-            "teks": "National health insurance (BPJS) claims overview",
-            "lebar": "penuh"
-          },
-          {
-            "gambar": "claims-diagnosis.jpg",
-            "teks": "Claims by diagnosis code",
-            "lebar": "setengah"
-          },
-          {
-            "gambar": "claims-trend.jpg",
-            "teks": "Claim trends by month",
-            "lebar": "setengah"
-          },
-          {
-            "gambar": "cms-banner.jpg",
-            "teks": "CMS: website banners",
-            "lebar": "setengah"
-          },
-          {
-            "gambar": "cms-news.jpg",
-            "teks": "CMS: news and events",
-            "lebar": "setengah"
-          }
-        ]
-      },
-      {
         "judul": "Airex",
         "keterangan": "Mobile App, Team Project, 2023",
         "ringkasan": "An app for people who are active outdoors. It brings weather, climate and environmental conditions together, so they can plan with confidence.",
@@ -399,6 +295,130 @@ const CONTENT = {
         "masalah": "People who are active outdoors had trouble finding accurate weather and environmental information before heading out.",
         "keputusan": "We put weather, air quality and a clear warning on the home screen, so people can decide at a glance whether to go out. A map shows incidents nearby, and anyone can report one through chat.",
         "hasil": "In a usability test with five people, every tester gave the app a score of 95 or higher out of 100."
+      },
+      {
+        "judul": "Murni Teguh Website",
+        "keterangan": "Patient Website, 2025 – Present",
+        "ringkasan": "A patient website that puts the most common tasks first: finding a doctor, registering online and booking a medical package.",
+        "peran": "UI/UX Designer",
+        "waktu": "2025 – Present",
+        "tautan": {
+          "teks": "Visit rsmurniteguh.com",
+          "url": "https://www.rsmurniteguh.com/"
+        },
+        "sampul": [
+          "cover-my9k2uqz9.jpg"
+        ],
+        "tampilan": "besar",
+        "galeri": [
+          {
+            "gambar": "image-368-my9k36jta.jpg",
+            "teks": "",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "image-379-my9k3avnc.jpg",
+            "teks": "",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "image-374-my9k3bs6i.jpg",
+            "teks": "",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "image-371-my9k3b9af.jpg",
+            "teks": "",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "image-369-my9k3ay4d.jpg",
+            "teks": "",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "image-378-my9k3apgb.jpg",
+            "teks": "",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "image-375-my9k3bycj.jpg",
+            "teks": "",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "image-376-my9k3c2qk.jpg",
+            "teks": "",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "image-373-my9k3bjph.jpg",
+            "teks": "",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "image-377-my9k3c7ol.jpg",
+            "teks": "",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "image-372-my9k3bdag.jpg",
+            "teks": "",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "image-370-my9k3b1te.jpg",
+            "teks": "",
+            "lebar": "penuh"
+          }
+        ]
+      },
+      {
+        "judul": "Murni Teguh dashboards and CMS",
+        "keterangan": "Internal tools, 2025 – present",
+        "ringkasan": "Dashboards for comparing revenue, bed occupancy, length of stay and insurance claims across hospitals, plus the CMS that staff use to update the website.",
+        "peran": "UI/UX designer",
+        "waktu": "2025 – present",
+        "sampul": [
+          "dash-cover.jpg"
+        ],
+        "galeri": [
+          {
+            "gambar": "dash-revenue.jpg",
+            "teks": "Revenue overview",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "dash-volume.jpg",
+            "teks": "Patient volume",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "claims-overview.jpg",
+            "teks": "National health insurance (BPJS) claims overview",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "claims-diagnosis.jpg",
+            "teks": "Claims by diagnosis code",
+            "lebar": "setengah"
+          },
+          {
+            "gambar": "claims-trend.jpg",
+            "teks": "Claim trends by month",
+            "lebar": "setengah"
+          },
+          {
+            "gambar": "cms-banner.jpg",
+            "teks": "CMS: website banners",
+            "lebar": "setengah"
+          },
+          {
+            "gambar": "cms-news.jpg",
+            "teks": "CMS: news and events",
+            "lebar": "setengah"
+          }
+        ]
       },
       {
         "judul": "Posters and social media",
