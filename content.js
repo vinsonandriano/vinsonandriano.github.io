@@ -1,6 +1,6 @@
 // Isi website. File ini ditulis oleh CMS di /admin.
 const CONTENT = {
-  "versi": "2026-12-31T02:09:08.453Z",
+  "versi": "2026-12-31T02:21:09.661Z",
   "about": {
     "nama": "Vinson Andriano",
     "lokasi": "",
@@ -319,9 +319,14 @@ const CONTENT = {
           "url": "https://www.instagram.com/goldee.pet/"
         },
         "sampul": [
-          "desktop-2-myaxb0ngb.jpg"
+          "cover-myaxsd6vd.jpg"
         ],
         "galeri": [
+          {
+            "gambar": "desktop-2-myaxsmwoe.jpg",
+            "teks": "",
+            "lebar": "penuh"
+          },
           {
             "gambar": "desktop-2-my8dw8zr3.jpg",
             "teks": "What Goldee makes",
