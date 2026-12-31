@@ -1,6 +1,6 @@
 // Isi website. File ini ditulis oleh CMS di /admin.
 const CONTENT = {
-  "versi": "2026-12-31T02:21:09.661Z",
+  "versi": "2026-12-31T06:06:08.975Z",
   "about": {
     "nama": "Vinson Andriano",
     "lokasi": "",
