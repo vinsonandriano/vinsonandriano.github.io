@@ -1,6 +1,6 @@
 // Isi website. File ini ditulis oleh CMS di /admin.
 const CONTENT = {
-  "versi": "2026-12-30T03:28:25.544Z",
+  "versi": "2026-12-31T02:09:08.453Z",
   "about": {
     "nama": "Vinson Andriano",
     "lokasi": "",
@@ -48,11 +48,11 @@ const CONTENT = {
         },
         "angka": [],
         "sampul": [
-          "1-my9gp7fq0.jpg"
+          "1-myawx9hc2.jpg"
         ],
         "galeri": [
           {
-            "gambar": "cover-my8hpbqtc.jpg",
+            "gambar": "01-myax0ut48.jpg",
             "teks": "",
             "lebar": "penuh"
           },
@@ -86,7 +86,7 @@ const CONTENT = {
           "url": "https://www.rsmurniteguh.com/"
         },
         "sampul": [
-          "cover-my9k2uqz9.jpg"
+          "cover-myawyqup4.jpg"
         ],
         "tampilan": "besar",
         "galeri": [
@@ -162,16 +162,18 @@ const CONTENT = {
           "teks": "View on Behance",
           "url": "https://www.behance.net/gallery/256757537/Flex-Academy-One-Front-Door-Two-Paths"
         },
-        "sampul": [],
+        "sampul": [
+          "cover-myaww1660.jpg"
+        ],
         "galeri": [
           {
-            "gambar": "01-my8h85g56.jpg",
+            "gambar": "frame-2095586516-myax76jl9.jpg",
             "teks": "",
             "lebar": "penuh"
           },
           {
-            "gambar": "macbook-pro-16-my8h8kys8.jpg",
-            "teks": "One front door, two paths",
+            "gambar": "frame-19-myax82oca.jpg",
+            "teks": "Software section: shows the tools students will practise on",
             "lebar": "penuh"
           },
           {
@@ -180,13 +182,13 @@ const CONTENT = {
             "lebar": "penuh"
           },
           {
-            "gambar": "07-my8h97rha.jpg",
-            "teks": "The same choice on a phone",
+            "gambar": "08-my8h9wi7b.jpg",
+            "teks": "Webinar sign-up and call booking",
             "lebar": "penuh"
           },
           {
-            "gambar": "08-my8h9wi7b.jpg",
-            "teks": "Webinar sign-up and call booking",
+            "gambar": "07-my8h97rha.jpg",
+            "teks": "The same choice on a phone",
             "lebar": "penuh"
           }
         ]
@@ -212,7 +214,7 @@ const CONTENT = {
           ]
         ],
         "sampul": [
-          "cover-my9gr4zd1.jpg"
+          "cover-myaxdhz3c.jpg"
         ],
         "galeri": [
           {
@@ -249,6 +251,64 @@ const CONTENT = {
         "tampilan": ""
       },
       {
+        "judul": "Airex",
+        "keterangan": "Mobile App, Team Project, 2023",
+        "ringkasan": "An app for people who are active outdoors. It brings weather, climate and environmental conditions together, so they can plan with confidence.",
+        "peran": "UI/UX Design, Team Project",
+        "waktu": "2023, Six Weeks",
+        "tautan": {
+          "teks": "View on Behance",
+          "url": "https://www.behance.net/gallery/186241675/Environmental-Condition-Tracking-UIUX-Case-Study"
+        },
+        "angka": [
+          [
+            "98/100",
+            "System Usability Scale"
+          ],
+          [
+            "6.7/7",
+            "Single Ease Question"
+          ],
+          [
+            "5",
+            "people took the usability test"
+          ]
+        ],
+        "sampul": [
+          "cover-myawzsm27.jpg"
+        ],
+        "galeri": [
+          {
+            "gambar": "image-367-my9ioqxg3.jpg",
+            "teks": "",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "image-366-my9iotoc8.jpg",
+            "teks": "User flow across the five main sections",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "image-363-my9iotbp5.jpg",
+            "teks": "Conditions at a glance, and programs to join",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "image-364-my9iotfu6.jpg",
+            "teks": "Logo and color system",
+            "lebar": "penuh"
+          },
+          {
+            "gambar": "image-365-my9iotjy7.jpg",
+            "teks": "Usability test with five people\t",
+            "lebar": "penuh"
+          }
+        ],
+        "masalah": "People who are active outdoors had trouble finding accurate weather and environmental information before heading out.",
+        "keputusan": "We put weather, air quality and a clear warning on the home screen, so people can decide at a glance whether to go out. A map shows incidents nearby, and anyone can report one through chat.",
+        "hasil": "In a usability test with five people, every tester gave the app a score of 95 or higher out of 100."
+      },
+      {
         "judul": "Goldee",
         "keterangan": "Brand Identity, 2026",
         "ringkasan": "Brand identity for a small 3D-printing brand that makes useful things for pets and people. The name joins \"gold\", for quality, with \"dee\", for the third dimension.",
@@ -259,14 +319,9 @@ const CONTENT = {
           "url": "https://www.instagram.com/goldee.pet/"
         },
         "sampul": [
-          "desktop-1-my8dsgtj0.jpg"
+          "desktop-2-myaxb0ngb.jpg"
         ],
         "galeri": [
-          {
-            "gambar": "desktop-1-my8dtdlv1.jpg",
-            "teks": "Primary logo",
-            "lebar": "penuh"
-          },
           {
             "gambar": "desktop-2-my8dw8zr3.jpg",
             "teks": "What Goldee makes",
@@ -314,64 +369,6 @@ const CONTENT = {
           }
         ],
         "tampilan": ""
-      },
-      {
-        "judul": "Airex",
-        "keterangan": "Mobile App, Team Project, 2023",
-        "ringkasan": "An app for people who are active outdoors. It brings weather, climate and environmental conditions together, so they can plan with confidence.",
-        "peran": "UI/UX Design, Team Project",
-        "waktu": "2023, Six Weeks",
-        "tautan": {
-          "teks": "View on Behance",
-          "url": "https://www.behance.net/gallery/186241675/Environmental-Condition-Tracking-UIUX-Case-Study"
-        },
-        "angka": [
-          [
-            "98/100",
-            "System Usability Scale"
-          ],
-          [
-            "6.7/7",
-            "Single Ease Question"
-          ],
-          [
-            "5",
-            "people took the usability test"
-          ]
-        ],
-        "sampul": [
-          "cover-my9iop3u2.jpg"
-        ],
-        "galeri": [
-          {
-            "gambar": "image-367-my9ioqxg3.jpg",
-            "teks": "",
-            "lebar": "penuh"
-          },
-          {
-            "gambar": "image-366-my9iotoc8.jpg",
-            "teks": "User flow across the five main sections",
-            "lebar": "penuh"
-          },
-          {
-            "gambar": "image-363-my9iotbp5.jpg",
-            "teks": "Conditions at a glance, and programs to join",
-            "lebar": "penuh"
-          },
-          {
-            "gambar": "image-364-my9iotfu6.jpg",
-            "teks": "Logo and color system",
-            "lebar": "penuh"
-          },
-          {
-            "gambar": "image-365-my9iotjy7.jpg",
-            "teks": "Usability test with five people\t",
-            "lebar": "penuh"
-          }
-        ],
-        "masalah": "People who are active outdoors had trouble finding accurate weather and environmental information before heading out.",
-        "keputusan": "We put weather, air quality and a clear warning on the home screen, so people can decide at a glance whether to go out. A map shows incidents nearby, and anyone can report one through chat.",
-        "hasil": "In a usability test with five people, every tester gave the app a score of 95 or higher out of 100."
       },
       {
         "judul": "Murni Teguh dashboards and CMS",
